@@ -1,0 +1,28 @@
+[project]
+name = "scintilla"
+version = "0.1.0"
+description = "A CsI(Tl) and SiPM gamma-ray spectrometer: hardware, simulation and build tooling."
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.11",
+]
+
+[dependency-groups]
+# CAD and 3D: printed parts, fit checks, the website's 3D scene
+dev = [
+    "cadquery>=2.8.0",
+    "manifold3d>=4.0.0",
+    "trimesh>=4.5",
+]
+# Geant4 gamma simulation (simulation/geant4)
+sim = [
+    "geant4-pybind>=0.1.4",
+]
+# Website build (used by CI)
+site = [
+    "pillow>=11",
+    "markdown>=3.7",
+]
+
+[tool.uv]
+package = false

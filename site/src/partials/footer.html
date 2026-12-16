@@ -1,0 +1,18 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <a class="wordmark" href="{{home}}">{{mark}}Scintilla</a>
+      <p>An open gamma-ray spectrometer. Hardware under CERN-OHL-S-2.0, software under MIT, documentation under CC BY 4.0.
+      Provided as is, without warranty; not a certified radiation instrument. <a href="{{root}}docs/licence.html">Licence and disclaimer</a>.</p>
+    </div>
+    <div class="foot-meta mono">
+      <a href="{{gh}}">{{gh_short}}</a>
+      <span>Built from <a href="{{commit_url}}">{{commit}}</a>, {{updated}}</span>
+    </div>
+  </div>
+</footer>
+<script>
+  const h = document.querySelector("[data-header]");
+  const onScroll = () => h.toggleAttribute("data-scrolled", scrollY > 4);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+</script>

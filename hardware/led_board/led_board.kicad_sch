@@ -1,0 +1,1123 @@
+(kicad_sch (version 20250114) (generator "sipm_tools") (generator_version "10.0")
+  (uuid "1bb3fb17-2130-4d41-845b-7c2dd6314327")
+  (paper "A4")
+  (title_block (title "LED pulser board v1"))
+  (lib_symbols
+(symbol "Connector:Conn_Coaxial"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0.254 3.048 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_Coaxial"
+			(at 2.921 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Conn_Coaxial_0_1"
+			(polyline
+				(pts
+					(xy -2.54 0) (xy -0.508 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 1.778 0)
+				(mid 0.222 -1.8079)
+				(end -1.778 -0.508)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start -1.778 0.508)
+				(mid 0.2221 1.8084)
+				(end 1.778 0)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 0 0)
+				(radius 0.508)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 -2.54) (xy 0 -1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Conn_Coaxial_1_1"
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "In"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -5.08 90)
+				(length 2.54)
+				(name "Ext"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:LED"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "LED diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "LED_0_1"
+			(polyline
+				(pts
+					(xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 -0.762) (xy -3.302 -2.286) (xy -2.54 -2.286) (xy -3.302 -2.286) (xy -3.302 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 0) (xy 1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 -1.27) (xy -1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "LED_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:D_Schottky"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "D_Schottky"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Schottky diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "diode Schottky"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "D_Schottky_0_1"
+			(polyline
+				(pts
+					(xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "D_Schottky_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Mechanical:MountingHole_Pad"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "H"
+			(at 0 6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole_Pad"
+			(at 0 4.445 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole with connection"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "mounting hole"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "MountingHole*Pad*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "MountingHole_Pad_0_1"
+			(circle
+				(center 0 1.27)
+				(radius 1.27)
+				(stroke
+					(width 1.27)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "MountingHole_Pad_1_1"
+			(pin input line
+				(at 0 -2.54 90)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+  )
+  (symbol (lib_id "Connector:Conn_Coaxial") (at 60.96 76.2 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid "bd14f522-1be1-40ea-9b94-47201cb8dca5")
+    (property "Reference" "J1" (at 59.31 74.09 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "SMA edge" (at 59.31 83.68 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount" (at 60.96 76.20 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 60.96 76.20 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "Samtec Inc." (at 60.96 76.20 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "SMA-J-P-H-ST-EM1" (at 60.96 76.20 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "CONN SMA JACK STR 50OHM EDGE MOUNT" (at 60.96 76.20 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "84b7795f-445e-4891-90cd-b147b755ec87"))
+    (pin "2" (uuid "e0a90bab-b35b-4f40-a719-5f80888876a4"))
+    (instances (project "led_board" (path "/1bb3fb17-2130-4d41-845b-7c2dd6314327" (reference "J1") (unit 1))))
+  )
+  (wire (pts (xy 55.8800 76.2000) (xy 50.8000 76.2000)) (stroke (width 0) (type default)) (uuid "3176b09b-11b8-4c07-9e9b-36272f65bf8e"))
+  (label "SIG" (at 50.8000 76.2000 0) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "a2080388-e1cd-403c-9829-b51687e8a995"))
+  (wire (pts (xy 60.9600 81.2800) (xy 60.9600 86.3600)) (stroke (width 0) (type default)) (uuid "f2b50bab-1db4-4e3c-b7f0-15f96d42a2fe"))
+  (label "GND" (at 60.9600 86.3600 90) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "18c878a9-20c6-4936-b37d-2304e3b9906a"))
+  (symbol (lib_id "Device:R") (at 81.28 60.96 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid "306cbfa2-0724-418e-91e3-093cc91fa224")
+    (property "Reference" "RT1" (at 83.48 60.36 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "100R 0805" (at 83.48 62.86 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 81.28 60.96 0) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (property "Datasheet" "" (at 81.28 60.96 0) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (property "Manufacturer" "YAGEO" (at 81.28 60.96 0) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (property "MPN" "RC0805FR-07100RL" (at 81.28 60.96 0) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (property "Description" "RES 100 1% 1/8W 0805" (at 81.28 60.96 0) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (pin "1" (uuid "da10803c-b3f5-4ce9-a600-e4e43f4e477c"))
+    (pin "2" (uuid "23c1c96e-0bb2-4eb9-942a-0035093fed0c"))
+    (instances (project "led_board" (path "/1bb3fb17-2130-4d41-845b-7c2dd6314327" (reference "RT1") (unit 1))))
+  )
+  (wire (pts (xy 81.2800 57.1500) (xy 81.2800 52.0700)) (stroke (width 0) (type default)) (uuid "c1a6702e-f00a-4da3-9039-421c8818acbf"))
+  (label "SIG" (at 81.2800 52.0700 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ad54c7b0-579a-4f49-a2e8-bec2c80e462f"))
+  (wire (pts (xy 81.2800 64.7700) (xy 81.2800 69.8500)) (stroke (width 0) (type default)) (uuid "3ba42e62-427f-46bd-8dd5-884a9c10ef6a"))
+  (label "GND" (at 81.2800 69.8500 90) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "bd025d4a-44d8-483b-82d9-2478e22c9b3a"))
+  (symbol (lib_id "Device:R") (at 81.28 91.44 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid "a334f6e7-d86a-4c1a-97d2-24919bac6a87")
+    (property "Reference" "RT2" (at 83.48 90.84 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "100R 0805" (at 83.48 93.34 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 81.28 91.44 0) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (property "Datasheet" "" (at 81.28 91.44 0) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (property "Manufacturer" "YAGEO" (at 81.28 91.44 0) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (property "MPN" "RC0805FR-07100RL" (at 81.28 91.44 0) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (property "Description" "RES 100 1% 1/8W 0805" (at 81.28 91.44 0) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (pin "1" (uuid "7c945fed-59d2-4363-884c-43453628bd78"))
+    (pin "2" (uuid "7e9a89b8-cfee-45ee-87c7-22fdd967386d"))
+    (instances (project "led_board" (path "/1bb3fb17-2130-4d41-845b-7c2dd6314327" (reference "RT2") (unit 1))))
+  )
+  (wire (pts (xy 81.2800 87.6300) (xy 81.2800 82.5500)) (stroke (width 0) (type default)) (uuid "ceb257bb-e0c9-430e-a5c9-145c1ee6bd4a"))
+  (label "SIG" (at 81.2800 82.5500 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b19b35f4-6b68-4784-bdd8-195e67804e0a"))
+  (wire (pts (xy 81.2800 95.2500) (xy 81.2800 100.3300)) (stroke (width 0) (type default)) (uuid "e6fda16a-a9b4-43ed-ac50-0ec00c771b64"))
+  (label "GND" (at 81.2800 100.3300 90) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "bcac7ee9-7c09-4e47-89fd-6cf16b792239"))
+  (symbol (lib_id "Device:R") (at 109.22 76.2 90) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid "7451b8fc-7ecb-4ff4-8677-e0b532b7d403")
+    (property "Reference" "RS" (at 109.22 73.58 90) (effects (font (size 1.27 1.27))))
+    (property "Value" "33R 0805" (at 109.22 79.62 90) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 109.22 76.20 90) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 109.22 76.20 90) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "YAGEO" (at 109.22 76.20 90) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "RC0805FR-0733RL" (at 109.22 76.20 90) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "RES 33 1% 1/8W 0805" (at 109.22 76.20 90) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "083e7fa1-0538-42a3-a50b-4315ad825e1b"))
+    (pin "2" (uuid "0673728e-d1b3-49ae-a78d-dc315593d01d"))
+    (instances (project "led_board" (path "/1bb3fb17-2130-4d41-845b-7c2dd6314327" (reference "RS") (unit 1))))
+  )
+  (wire (pts (xy 105.4100 76.2000) (xy 100.3300 76.2000)) (stroke (width 0) (type default)) (uuid "62e1fcf5-50c0-4694-a419-ebb7792ebf2a"))
+  (label "SIG" (at 100.3300 76.2000 0) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "43ded9af-0ba1-48f3-8e7c-d31b351a3603"))
+  (wire (pts (xy 113.0300 76.2000) (xy 118.1100 76.2000)) (stroke (width 0) (type default)) (uuid "5d1d9574-818a-45e6-a777-14209d060acc"))
+  (label "LED_A" (at 118.1100 76.2000 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6c8a75e3-9221-4061-8b57-7e2625fbb2f6"))
+  (symbol (lib_id "Device:C") (at 109.22 60.96 90) (unit 1)
+    (in_bom yes) (on_board yes) (dnp yes) (uuid "9161a0fb-de68-4241-ab84-e76616c5e3a5")
+    (property "Reference" "CPK" (at 109.22 57.33 90) (effects (font (size 1.27 1.27))))
+    (property "Value" "10-100p (DNP)" (at 109.22 65.39 90) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 109.22 60.96 90) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 109.22 60.96 90) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "YAGEO" (at 109.22 60.96 90) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "CC0805JRNPO9BN470" (at 109.22 60.96 90) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "CAP CER 47PF 50V C0G 0805 (DNP, value to tune)" (at 109.22 60.96 90) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid "8b9ba322-4b59-4dac-8050-842b6e4a7f15"))
+    (pin "2" (uuid "ac52fbe7-f946-4512-8186-3afdca8c8548"))
+    (instances (project "led_board" (path "/1bb3fb17-2130-4d41-845b-7c2dd6314327" (reference "CPK") (unit 1))))
+  )
+  (wire (pts (xy 105.4100 60.9600) (xy 100.3300 60.9600)) (stroke (width 0) (type default)) (uuid "176e4509-af27-4f9e-b900-cb2ef9e6f761"))
+  (label "SIG" (at 100.3300 60.9600 0) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "9eba1f68-aaf3-4d15-b0bd-a0543632d32f"))
+  (wire (pts (xy 113.0300 60.9600) (xy 118.1100 60.9600)) (stroke (width 0) (type default)) (uuid "a74996e7-b188-469d-bf8e-7182ac097f46"))
+  (label "LED_A" (at 118.1100 60.9600 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "97425c4f-b4ca-47c4-8b5d-ac2f9d019aea"))
+  (symbol (lib_id "Device:LED") (at 139.7 76.2 90) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no) (uuid "3e01000e-eb9d-4442-9fc0-f26ddf1e7037")
+    (property "Reference" "D1" (at 141.90 75.60 90) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "LED 3mm (see note)" (at 141.90 78.10 90) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "LED_THT:LED_D3.0mm" (at 139.70 76.20 90) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (property "Datasheet" "" (at 139.70 76.20 90) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (property "Manufacturer" "Bivar Inc." (at 139.70 76.20 90) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (property "MPN" "UV3TZ-405-15" (at 139.70 76.20 90) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (property "Description" "LED 405NM 3MM WATER CLEAR 15DEG (alt: WP710A10ZGC green)" (at 139.70 76.20 90) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (pin "1" (uuid "b0860711-d855-41c3-aa31-43b433f05a29"))
+    (pin "2" (uuid "041a59d2-c505-48b9-99b8-6e7c4f4fc171"))
+    (instances (project "led_board" (path "/1bb3fb17-2130-4d41-845b-7c2dd6314327" (reference "D1") (unit 1))))
+  )
+  (wire (pts (xy 139.7000 72.3900) (xy 139.7000 67.3100)) (stroke (width 0) (type default)) (uuid "da7f3e9a-8359-4564-86e6-15d5a059bed3"))
+  (label "LED_A" (at 139.7000 67.3100 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6391ca1a-063a-4389-a235-2344e2857936"))
+  (wire (pts (xy 139.7000 80.0100) (xy 139.7000 85.0900)) (stroke (width 0) (type default)) (uuid "a563ef73-feaf-4f6e-a3dc-a7a9bac3d03c"))
+  (label "GND" (at 139.7000 85.0900 90) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "82b130b8-bf99-483e-a038-dbf315648a8c"))
+  (symbol (lib_id "Device:D_Schottky") (at 162.56 76.2 90) (unit 1)
+    (in_bom yes) (on_board yes) (dnp yes) (uuid "38bb4aa0-d68a-4229-a0a8-6b0566d66506")
+    (property "Reference" "D2" (at 164.76 75.60 90) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "Schottky (DNP)" (at 164.76 78.10 90) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Diode_SMD:D_SOD-323" (at 162.56 76.20 90) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (property "Datasheet" "" (at 162.56 76.20 90) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (property "Manufacturer" "onsemi" (at 162.56 76.20 90) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (property "MPN" "BAT54HT1G" (at 162.56 76.20 90) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (property "Description" "DIODE SCHOTTKY 30V 200MA SOD323 (DNP)" (at 162.56 76.20 90) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (pin "1" (uuid "7c1b1b2b-174d-477e-bf56-6d122552e216"))
+    (pin "2" (uuid "173e83a0-1c86-425a-93d2-7e7a2b2ae143"))
+    (instances (project "led_board" (path "/1bb3fb17-2130-4d41-845b-7c2dd6314327" (reference "D2") (unit 1))))
+  )
+  (wire (pts (xy 162.5600 80.0100) (xy 162.5600 85.0900)) (stroke (width 0) (type default)) (uuid "09830826-3a2e-4ad5-af92-8543cf25d01b"))
+  (label "LED_A" (at 162.5600 85.0900 90) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d5a94d50-a768-4f55-91b9-17d866890470"))
+  (wire (pts (xy 162.5600 72.3900) (xy 162.5600 67.3100)) (stroke (width 0) (type default)) (uuid "6205aa9b-73ff-4937-87a5-0368514abf54"))
+  (label "GND" (at 162.5600 67.3100 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "afece751-0ca7-44c4-ab40-8fd857715d14"))
+  (symbol (lib_id "Mechanical:MountingHole_Pad") (at 60.96 106.68 0) (unit 1)
+    (in_bom no) (on_board yes) (dnp no) (uuid "94edb82f-4ca6-4d94-a68f-ef063e0a0e28")
+    (property "Reference" "H1" (at 63.16 106.08 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "M2 to can" (at 63.16 108.58 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "MountingHole:MountingHole_2.2mm_M2_Pad_Via" (at 60.96 106.68 0) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (property "Datasheet" "" (at 60.96 106.68 0) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (pin "1" (uuid "b8ede37e-52de-46e6-b295-fd1c40a5f74e"))
+    (instances (project "led_board" (path "/1bb3fb17-2130-4d41-845b-7c2dd6314327" (reference "H1") (unit 1))))
+  )
+  (wire (pts (xy 60.9600 109.2200) (xy 60.9600 114.3000)) (stroke (width 0) (type default)) (uuid "0fb6dcb7-5a1d-4fab-aa7e-d47316c4eaf6"))
+  (label "GND" (at 60.9600 114.3000 90) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "4cf2cf34-e2a1-4535-a035-a31aa3a7c3f4"))
+  (symbol (lib_id "Mechanical:MountingHole_Pad") (at 76.2 106.68 0) (unit 1)
+    (in_bom no) (on_board yes) (dnp no) (uuid "803e9283-f38c-4182-9042-5f594083d748")
+    (property "Reference" "H2" (at 78.40 106.08 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "M2 to can" (at 78.40 108.58 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "MountingHole:MountingHole_2.2mm_M2_Pad_Via" (at 76.20 106.68 0) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (property "Datasheet" "" (at 76.20 106.68 0) (effects (font (size 1.27 1.27)) (hide yes) (justify left)))
+    (pin "1" (uuid "e14a3440-ef77-49c7-a305-3fd8b236d155"))
+    (instances (project "led_board" (path "/1bb3fb17-2130-4d41-845b-7c2dd6314327" (reference "H2") (unit 1))))
+  )
+  (wire (pts (xy 76.2000 109.2200) (xy 76.2000 114.3000)) (stroke (width 0) (type default)) (uuid "4953b38a-7b6c-4726-9ed5-8679a6baa394"))
+  (label "GND" (at 76.2000 114.3000 90) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "1164fd86-4b33-43ac-bcf8-f79d1cd09f1a"))
+  (text "RT1 || RT2 = 50 ohm termination at the connector. Generator low level 0 to -1 V (LED reverse limit ~5 V)." (exclude_from_sim no) (at 50.96 26.200000000000003 0) (effects (font (size 1.5 1.5)) (justify left)) (uuid "1c1e7ede-c0d5-4829-a32c-426f4562d4da"))
+  (text "D1: bare InGaN, no phosphor: ~405-420 nm (reference) or ~520-530 nm (near CsI emission). Same board for both." (exclude_from_sim no) (at 50.96 36.2 0) (effects (font (size 1.5 1.5)) (justify left)) (uuid "bc5072b9-ba6d-44d9-b3a1-44ddae9c3ee9"))
+  (text "CPK speeds the LED turn-on (fit only if needed). D2 clamps reverse voltage (fit only if needed)." (exclude_from_sim no) (at 50.96 31.200000000000003 0) (effects (font (size 1.5 1.5)) (justify left)) (uuid "c1cb440e-ae29-48c7-9400-b89412433b51"))
+  (sheet_instances (path "/" (page "1")))
+)

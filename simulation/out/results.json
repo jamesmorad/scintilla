@@ -1,0 +1,736 @@
+{
+ "calib": {
+  "datasheet C_fast 160 pF": {
+   "fast": {
+    "peak_uV": 132.39014569468765,
+    "fwhm_ns": 5.560588389197696,
+    "rise_ps": 282.5666075062926,
+    "undershoot_pct": 2.905071548287206
+   },
+   "std_peak_uV": 82.91024807705308,
+   "std_fwhm_ns": 206.56169773118233,
+   "std_charge_fC": 454.27506286085367,
+   "expected_charge_fC": 464.6312238599999
+  },
+  "sensitivity: C_fast 72 pF": {
+   "fast": {
+    "peak_uV": 121.06552594645193,
+    "fwhm_ns": 2.992416798779333,
+    "rise_ps": 250.84173014002883,
+    "undershoot_pct": 2.1014832287379486
+   },
+   "std_peak_uV": 82.8134297020537,
+   "std_fwhm_ns": 207.08454066631975,
+   "std_charge_fC": 454.2515032645893,
+   "expected_charge_fC": 464.6312238599999
+  }
+ },
+ "interconnect": {
+  "datasheet C_fast 160 pF": {
+   "ideal (SiPM straight into 50 ohm) | at 50 ohm": {
+    "fast": {
+     "peak_uV": 132.39014569468765,
+     "fwhm_ns": 5.560588389197696,
+     "rise_ps": 282.5666075062926,
+     "undershoot_pct": 2.905071548287206
+    },
+    "std": {
+     "peak_uV": 82.91024807705308,
+     "fwhm_ns": 206.56169773118233,
+     "rise_ps": 14851.669501550226,
+     "undershoot_pct": -22.96690351156153
+    }
+   },
+   "ideal (SiPM straight into 50 ohm) | scope 250 MHz": {
+    "fast": {
+     "peak_uV": 118.95743977657527,
+     "fwhm_ns": 6.395963813164545,
+     "rise_ps": 1168.9836255976916,
+     "undershoot_pct": 3.23259609541627
+    },
+    "std": {
+     "peak_uV": 82.90672536527309,
+     "fwhm_ns": 206.49503072334585,
+     "rise_ps": 15184.106297104383,
+     "undershoot_pct": -23.05332743642387
+    }
+   },
+   "module+Samtec+breakout, L_conn 0 nH | at 50 ohm": {
+    "fast": {
+     "peak_uV": 121.74655045535972,
+     "fwhm_ns": 6.549291381480546,
+     "rise_ps": 800.3052300692133,
+     "undershoot_pct": 4.914300875271225
+    },
+    "std": {
+     "peak_uV": 85.06707970151888,
+     "fwhm_ns": 198.53843819237653,
+     "rise_ps": 18016.08597560857,
+     "undershoot_pct": -22.117765729746736
+    }
+   },
+   "module+Samtec+breakout, L_conn 0 nH | scope 250 MHz": {
+    "fast": {
+     "peak_uV": 116.68534196662958,
+     "fwhm_ns": 6.883661933835564,
+     "rise_ps": 1477.9176403937724,
+     "undershoot_pct": 5.06862498210088
+    },
+    "std": {
+     "peak_uV": 84.99301141097321,
+     "fwhm_ns": 198.583584268574,
+     "rise_ps": 18112.32278189872,
+     "undershoot_pct": -22.218795283838006
+    }
+   },
+   "module+Samtec+breakout, L_conn 1 nH | at 50 ohm": {
+    "fast": {
+     "peak_uV": 121.25605246766727,
+     "fwhm_ns": 6.5990920728738525,
+     "rise_ps": 819.2875731734339,
+     "undershoot_pct": 4.939388995802714
+    },
+    "std": {
+     "peak_uV": 85.06824180016106,
+     "fwhm_ns": 198.50002828768004,
+     "rise_ps": 18047.408197030767,
+     "undershoot_pct": -22.114877893392
+    }
+   },
+   "module+Samtec+breakout, L_conn 1 nH | scope 250 MHz": {
+    "fast": {
+     "peak_uV": 116.4975691717878,
+     "fwhm_ns": 6.907387565190698,
+     "rise_ps": 1493.4813748753354,
+     "undershoot_pct": 5.0808995074256185
+    },
+    "std": {
+     "peak_uV": 84.9945171602164,
+     "fwhm_ns": 198.5620287629916,
+     "rise_ps": 18127.87834308866,
+     "undershoot_pct": -22.219189415027348
+    }
+   },
+   "module+Samtec+breakout, L_conn 3 nH | at 50 ohm": {
+    "fast": {
+     "peak_uV": 120.49391615734864,
+     "fwhm_ns": 6.684910104607081,
+     "rise_ps": 865.4121399537257,
+     "undershoot_pct": 4.975548719673453
+    },
+    "std": {
+     "peak_uV": 85.07152672997233,
+     "fwhm_ns": 198.44935631782192,
+     "rise_ps": 18109.38047600978,
+     "undershoot_pct": -22.11318187539296
+    }
+   },
+   "module+Samtec+breakout, L_conn 3 nH | scope 250 MHz": {
+    "fast": {
+     "peak_uV": 116.10501444503578,
+     "fwhm_ns": 6.957039614562376,
+     "rise_ps": 1524.4632791356692,
+     "undershoot_pct": 5.105784055322253
+    },
+    "std": {
+     "peak_uV": 84.99669250764741,
+     "fwhm_ns": 198.51949199148942,
+     "rise_ps": 18158.37710296775,
+     "undershoot_pct": -22.219936035685333
+    }
+   },
+   "module+Samtec+breakout, L_conn 6 nH | at 50 ohm": {
+    "fast": {
+     "peak_uV": 119.58354854477454,
+     "fwhm_ns": 6.807851506979831,
+     "rise_ps": 951.8799521146391,
+     "undershoot_pct": 5.021482342930405
+    },
+    "std": {
+     "peak_uV": 85.07147103262201,
+     "fwhm_ns": 198.39362693844797,
+     "rise_ps": 18171.302901955107,
+     "undershoot_pct": -22.11745301242864
+    }
+   },
+   "module+Samtec+breakout, L_conn 6 nH | scope 250 MHz": {
+    "fast": {
+     "peak_uV": 115.479952112265,
+     "fwhm_ns": 7.036406186909245,
+     "rise_ps": 1570.7962174852391,
+     "undershoot_pct": 5.143064202140597
+    },
+    "std": {
+     "peak_uV": 84.99782931907274,
+     "fwhm_ns": 198.4612359895441,
+     "rise_ps": 18202.001476324003,
+     "undershoot_pct": -22.22124561342714
+    }
+   }
+  },
+  "sensitivity: C_fast 72 pF": {
+   "ideal (SiPM straight into 50 ohm) | at 50 ohm": {
+    "fast": {
+     "peak_uV": 121.06552594645193,
+     "fwhm_ns": 2.992416798779333,
+     "rise_ps": 250.84173014002883,
+     "undershoot_pct": 2.1014832287379486
+    },
+    "std": {
+     "peak_uV": 82.8134297020537,
+     "fwhm_ns": 207.08454066631975,
+     "rise_ps": 15414.673891325605,
+     "undershoot_pct": -22.997686571579575
+    }
+   },
+   "ideal (SiPM straight into 50 ohm) | scope 250 MHz": {
+    "fast": {
+     "peak_uV": 98.80542324790949,
+     "fwhm_ns": 3.8687555407021446,
+     "rise_ps": 1029.8989357782027,
+     "undershoot_pct": 2.572522690088573
+    },
+    "std": {
+     "peak_uV": 82.80996449693802,
+     "fwhm_ns": 207.0394958805699,
+     "rise_ps": 15743.48951300406,
+     "undershoot_pct": -23.084373979709717
+    }
+   },
+   "module+Samtec+breakout, L_conn 0 nH | at 50 ohm": {
+    "fast": {
+     "peak_uV": 107.80071415854658,
+     "fwhm_ns": 3.6538964469370447,
+     "rise_ps": 700.2244229680545,
+     "undershoot_pct": 4.7207361576184566
+    },
+    "std": {
+     "peak_uV": 84.91809573876915,
+     "fwhm_ns": 199.3018485516512,
+     "rise_ps": 18050.661118259515,
+     "undershoot_pct": -22.1538671764872
+    }
+   },
+   "module+Samtec+breakout, L_conn 0 nH | scope 250 MHz": {
+    "fast": {
+     "peak_uV": 98.81836524318713,
+     "fwhm_ns": 4.000945043675212,
+     "rise_ps": 1309.5412239315137,
+     "undershoot_pct": 5.042782861818715
+    },
+    "std": {
+     "peak_uV": 84.84633486799498,
+     "fwhm_ns": 199.33177697932703,
+     "rise_ps": 18165.719558073946,
+     "undershoot_pct": -22.258979126650495
+    }
+   },
+   "module+Samtec+breakout, L_conn 1 nH | at 50 ohm": {
+    "fast": {
+     "peak_uV": 107.2929227325615,
+     "fwhm_ns": 3.6924163854424132,
+     "rise_ps": 707.444678335318,
+     "undershoot_pct": 4.79562950322816
+    },
+    "std": {
+     "peak_uV": 84.92313978064354,
+     "fwhm_ns": 199.274489462269,
+     "rise_ps": 18085.502285376526,
+     "undershoot_pct": -22.155172699975935
+    }
+   },
+   "module+Samtec+breakout, L_conn 1 nH | scope 250 MHz": {
+    "fast": {
+     "peak_uV": 98.66490864756852,
+     "fwhm_ns": 4.022055387974288,
+     "rise_ps": 1322.8498614415944,
+     "undershoot_pct": 5.107426643885766
+    },
+    "std": {
+     "peak_uV": 84.85253913793115,
+     "fwhm_ns": 199.29808846321183,
+     "rise_ps": 18184.24084296965,
+     "undershoot_pct": -22.257770633393477
+    }
+   },
+   "module+Samtec+breakout, L_conn 3 nH | at 50 ohm": {
+    "fast": {
+     "peak_uV": 106.50558347566688,
+     "fwhm_ns": 3.7680834278684388,
+     "rise_ps": 720.5093826096073,
+     "undershoot_pct": 4.936021711513562
+    },
+    "std": {
+     "peak_uV": 84.93538721844031,
+     "fwhm_ns": 199.19047478842492,
+     "rise_ps": 18152.0178359445,
+     "undershoot_pct": -22.150490784311962
+    }
+   },
+   "module+Samtec+breakout, L_conn 3 nH | scope 250 MHz": {
+    "fast": {
+     "peak_uV": 98.33556591037228,
+     "fwhm_ns": 4.065877773604665,
+     "rise_ps": 1349.3368338094797,
+     "undershoot_pct": 5.23788587775282
+    },
+    "std": {
+     "peak_uV": 84.86421143837514,
+     "fwhm_ns": 199.23244749399188,
+     "rise_ps": 18221.19033257169,
+     "undershoot_pct": -22.255821409582374
+    }
+   },
+   "module+Samtec+breakout, L_conn 6 nH | at 50 ohm": {
+    "fast": {
+     "peak_uV": 105.52348852515667,
+     "fwhm_ns": 3.8774425073805,
+     "rise_ps": 745.783837322397,
+     "undershoot_pct": 5.138748292566723
+    },
+    "std": {
+     "peak_uV": 84.95135661378431,
+     "fwhm_ns": 199.09530571464754,
+     "rise_ps": 18225.50033283949,
+     "undershoot_pct": -22.1509870634967
+    }
+   },
+   "module+Samtec+breakout, L_conn 6 nH | scope 250 MHz": {
+    "fast": {
+     "peak_uV": 97.79522717158136,
+     "fwhm_ns": 4.135054048232039,
+     "rise_ps": 1388.7849391984723,
+     "undershoot_pct": 5.4365218755416205
+    },
+    "std": {
+     "peak_uV": 84.87990788557828,
+     "fwhm_ns": 199.13804439119687,
+     "rise_ps": 18276.392698771655,
+     "undershoot_pct": -22.253398661837615
+    }
+   }
+  }
+ },
+ "gamma": {
+  "OV 2.5 V, C2 100 nF": [
+   {
+    "npe": 100,
+    "q_out_pC": 40.8472166450909,
+    "q_ideal_pC": 45.51110989613782,
+    "ratio": 0.8975218740722756,
+    "anode_peak_mV": 1.2941369801485143,
+    "cathode_droop_mV": 0.3680000000017003,
+    "std_peak_mV": 1.2867373599999998,
+    "linearity_pct": 0.0
+   },
+   {
+    "npe": 1000,
+    "q_out_pC": 407.12792892154573,
+    "q_ideal_pC": 455.1110989613783,
+    "ratio": 0.8945682270783195,
+    "anode_peak_mV": 12.887044800148516,
+    "cathode_droop_mV": 3.6671000000012555,
+    "std_peak_mV": 12.8132191,
+    "linearity_pct": -0.32908913746633184
+   },
+   {
+    "npe": 3000,
+    "q_out_pC": 1212.5082116727917,
+    "q_ideal_pC": 1365.3332968841344,
+    "ratio": 0.8880675615543039,
+    "anode_peak_mV": 38.30033700014851,
+    "cathode_droop_mV": 10.918900000000065,
+    "std_peak_mV": 38.0820836,
+    "linearity_pct": -1.053379621275985
+   },
+   {
+    "npe": 6000,
+    "q_out_pC": 2398.7207100507067,
+    "q_ideal_pC": 2730.6665937682687,
+    "ratio": 0.8784377834792776,
+    "anode_peak_mV": 75.53174770014851,
+    "cathode_droop_mV": 21.593700000000382,
+    "std_peak_mV": 75.1046657,
+    "linearity_pct": -2.1263092459695487
+   },
+   {
+    "npe": 10000,
+    "q_out_pC": 3941.0458127861916,
+    "q_ideal_pC": 4551.110989613782,
+    "ratio": 0.8659524722161605,
+    "anode_peak_mV": 123.57929100014852,
+    "cathode_droop_mV": 35.462400000000116,
+    "std_peak_mV": 122.884507,
+    "linearity_pct": -3.517396374182735
+   },
+   {
+    "npe": 20000,
+    "q_out_pC": 7613.307798574434,
+    "q_ideal_pC": 9102.221979227565,
+    "ratio": 0.836422998246909,
+    "anode_peak_mV": 236.24906300014854,
+    "cathode_droop_mV": 68.43290000000124,
+    "std_peak_mV": 234.946032,
+    "linearity_pct": -6.807508272544494
+   }
+  ],
+  "OV 2.5 V, C2 1000 nF": [
+   {
+    "npe": 100,
+    "q_out_pC": 41.61869872702899,
+    "q_ideal_pC": 45.51110989613782,
+    "ratio": 0.9144733851142762,
+    "anode_peak_mV": 1.326368868791212,
+    "cathode_droop_mV": 0.04369999999909169,
+    "std_peak_mV": 1.31860658,
+    "linearity_pct": 0.0
+   },
+   {
+    "npe": 1000,
+    "q_out_pC": 414.98476108332693,
+    "q_ideal_pC": 455.1110989613783,
+    "ratio": 0.9118317747696666,
+    "anode_peak_mV": 13.208191708791212,
+    "cathode_droop_mV": 0.43589999999937845,
+    "std_peak_mV": 13.1311958,
+    "linearity_pct": -0.2888668371993752
+   },
+   {
+    "npe": 3000,
+    "q_out_pC": 1237.0042099409861,
+    "q_ideal_pC": 1365.3332968841344,
+    "ratio": 0.9060089670148588,
+    "anode_peak_mV": 39.25710300879121,
+    "cathode_droop_mV": 1.2991999999982795,
+    "std_peak_mV": 39.0287907,
+    "linearity_pct": -0.9256057351914815
+   },
+   {
+    "npe": 6000,
+    "q_out_pC": 2450.416263397066,
+    "q_ideal_pC": 2730.6665937682687,
+    "ratio": 0.8973692610402273,
+    "anode_peak_mV": 77.42498110879121,
+    "cathode_droop_mV": 2.573600000001619,
+    "std_peak_mV": 76.9771358,
+    "linearity_pct": -1.8703796471792877
+   },
+   {
+    "npe": 10000,
+    "q_out_pC": 4032.9766384290447,
+    "q_ideal_pC": 4551.110989613782,
+    "ratio": 0.886152117061705,
+    "anode_peak_mV": 126.68751400879123,
+    "cathode_droop_mV": 4.23539999999889,
+    "std_peak_mV": 125.959135,
+    "linearity_pct": -3.097002987028652
+   },
+   {
+    "npe": 20000,
+    "q_out_pC": 7823.919235008292,
+    "q_ideal_pC": 9102.221979227565,
+    "ratio": 0.8595614623400173,
+    "anode_peak_mV": 242.24073800879123,
+    "cathode_droop_mV": 8.215299999999814,
+    "std_peak_mV": 240.869458,
+    "linearity_pct": -6.0047589867688655
+   }
+  ],
+  "OV 6.0 V, C2 100 nF": [
+   {
+    "npe": 100,
+    "q_out_pC": 88.7368434218398,
+    "q_ideal_pC": 98.86896287781664,
+    "ratio": 0.8975197153782403,
+    "anode_peak_mV": 2.81143393930816,
+    "cathode_droop_mV": 0.7993999999982293,
+    "std_peak_mV": 2.7952989599999998,
+    "linearity_pct": 0.0
+   },
+   {
+    "npe": 1000,
+    "q_out_pC": 884.4948203660933,
+    "q_ideal_pC": 988.6896287781666,
+    "ratio": 0.8946132280755911,
+    "anode_peak_mV": 27.997704499308163,
+    "cathode_droop_mV": 7.966899999999555,
+    "std_peak_mV": 27.8375596,
+    "linearity_pct": -0.3238354827029388
+   },
+   {
+    "npe": 3000,
+    "q_out_pC": 2634.100053048606,
+    "q_ideal_pC": 2966.068886334499,
+    "ratio": 0.8880778410726179,
+    "anode_peak_mV": 83.20574999930815,
+    "cathode_droop_mV": 23.720699999998374,
+    "std_peak_mV": 82.7315004,
+    "linearity_pct": -1.05199631204127
+   },
+   {
+    "npe": 6000,
+    "q_out_pC": 5211.046412025049,
+    "q_ideal_pC": 5932.137772668998,
+    "ratio": 0.8784432546448573,
+    "anode_peak_mV": 164.08947199930816,
+    "cathode_droop_mV": 46.91090000000031,
+    "std_peak_mV": 163.15687200000002,
+    "linearity_pct": -2.125464255160525
+   },
+   {
+    "npe": 10000,
+    "q_out_pC": 8561.60550388318,
+    "q_ideal_pC": 9886.896287781665,
+    "ratio": 0.8659548208737363,
+    "anode_peak_mV": 268.4648019993082,
+    "cathode_droop_mV": 77.03929999999914,
+    "std_peak_mV": 266.956863,
+    "linearity_pct": -3.5169026332977693
+   },
+   {
+    "npe": 20000,
+    "q_out_pC": 16539.269025808044,
+    "q_ideal_pC": 19773.79257556333,
+    "ratio": 0.8364237139944238,
+    "anode_peak_mV": 513.2351209993082,
+    "cathode_droop_mV": 148.66479999999882,
+    "std_peak_mV": 510.39579499999996,
+    "linearity_pct": -6.807204380805032
+   }
+  ],
+  "OV 6.0 V, C2 1000 nF": [
+   {
+    "npe": 100,
+    "q_out_pC": 90.41282426307345,
+    "q_ideal_pC": 98.86896287781664,
+    "ratio": 0.914471251962121,
+    "anode_peak_mV": 2.8813860317154485,
+    "cathode_droop_mV": 0.09500000000173259,
+    "std_peak_mV": 2.86460566,
+    "linearity_pct": 0.0
+   },
+   {
+    "npe": 1000,
+    "q_out_pC": 901.5628246473261,
+    "q_ideal_pC": 988.6896287781666,
+    "ratio": 0.9118764862148775,
+    "anode_peak_mV": 28.69557069171545,
+    "cathode_droop_mV": 0.9468999999988625,
+    "std_peak_mV": 28.5282491,
+    "linearity_pct": -0.28374492272732477
+   },
+   {
+    "npe": 3000,
+    "q_out_pC": 2687.3165602509976,
+    "q_ideal_pC": 2966.068886334499,
+    "ratio": 0.9060196048150497,
+    "anode_peak_mV": 85.28279609171545,
+    "cathode_droop_mV": 2.822500000000616,
+    "std_peak_mV": 84.78818000000001,
+    "linearity_pct": -0.9242113548060815
+   },
+   {
+    "npe": 6000,
+    "q_out_pC": 5323.341448635705,
+    "q_ideal_pC": 5932.137772668998,
+    "ratio": 0.8973731987752904,
+    "anode_peak_mV": 168.19859399171546,
+    "cathode_droop_mV": 5.5909000000013975,
+    "std_peak_mV": 167.22698599999998,
+    "linearity_pct": -1.8697201415729947
+   },
+   {
+    "npe": 10000,
+    "q_out_pC": 8761.292206398477,
+    "q_ideal_pC": 9886.896287781665,
+    "ratio": 0.8861519279033784,
+    "anode_peak_mV": 275.21594299171545,
+    "cathode_droop_mV": 9.201000000000903,
+    "std_peak_mV": 273.633905,
+    "linearity_pct": -3.096797630103698
+   },
+   {
+    "npe": 20000,
+    "q_out_pC": 16996.752747365186,
+    "q_ideal_pC": 19773.79257556333,
+    "ratio": 0.8595595752516367,
+    "anode_peak_mV": 526.2409529917154,
+    "cathode_droop_mV": 17.846999999999724,
+    "std_peak_mV": 523.263838,
+    "linearity_pct": -6.004746086075841
+   }
+  ]
+ },
+ "bias": {
+  "C2 100 nF": {
+   "1e+02 Hz": {
+    "to_STD_dB": -85.7402631,
+    "to_K_dB": -1.72446622
+   },
+   "1e+03 Hz": {
+    "to_STD_dB": -75.974637,
+    "to_K_dB": -17.2836549
+   },
+   "1e+04 Hz": {
+    "to_STD_dB": -84.8751452,
+    "to_K_dB": -46.3161794
+   },
+   "1e+05 Hz": {
+    "to_STD_dB": -104.444364,
+    "to_K_dB": -85.7958857
+   },
+   "1e+06 Hz": {
+    "to_STD_dB": -129.618622,
+    "to_K_dB": -126.108561
+   },
+   "1e+07 Hz": {
+    "to_STD_dB": -158.785411,
+    "to_K_dB": -157.784702
+   },
+   "1e+08 Hz": {
+    "to_STD_dB": -116.943529,
+    "to_K_dB": -116.799019
+   }
+  },
+  "C2 1000 nF": {
+   "1e+02 Hz": {
+    "to_STD_dB": -88.9078808,
+    "to_K_dB": -4.89208395
+   },
+   "1e+03 Hz": {
+    "to_STD_dB": -86.1237186,
+    "to_K_dB": -27.4327364
+   },
+   "1e+04 Hz": {
+    "to_STD_dB": -103.996773,
+    "to_K_dB": -65.4378072
+   },
+   "1e+05 Hz": {
+    "to_STD_dB": -124.069067,
+    "to_K_dB": -105.420588
+   },
+   "1e+06 Hz": {
+    "to_STD_dB": -149.811067,
+    "to_K_dB": -146.301006
+   },
+   "1e+07 Hz": {
+    "to_STD_dB": -161.664992,
+    "to_K_dB": -160.664283
+   },
+   "1e+08 Hz": {
+    "to_STD_dB": -116.911646,
+    "to_K_dB": -116.767137
+   }
+  }
+ },
+ "led": {
+  "cpk_sweep (5 V into 50R, 10 ns, Cj 30 pF)": {
+   "CPK 0 pF": {
+    "peak_mA": 30.5150836,
+    "charge_pC": 303.104282628291,
+    "current_fwhm_ns": 10.179594736344844,
+    "light_fwhm_ns": 11.024698483972472,
+    "tail_after_pulse_pct": 0.004125723708877869
+   },
+   "CPK 22 pF": {
+    "peak_mA": 29.769400700000002,
+    "charge_pC": 301.85269807637235,
+    "current_fwhm_ns": 10.308782538969576,
+    "light_fwhm_ns": 10.9201188193253,
+    "tail_after_pulse_pct": 0.00010563741064434354
+   },
+   "CPK 47 pF": {
+    "peak_mA": 34.1619154,
+    "charge_pC": 309.3207451341822,
+    "current_fwhm_ns": 10.414967304708782,
+    "light_fwhm_ns": 11.125414500844101,
+    "tail_after_pulse_pct": 9.763766512000046e-06
+   },
+   "CPK 100 pF": {
+    "peak_mA": 44.246255999999995,
+    "charge_pC": 332.28591764390916,
+    "current_fwhm_ns": 10.381333632064711,
+    "light_fwhm_ns": 11.934975129960842,
+    "tail_after_pulse_pct": 1.378869660070736e-06
+   }
+  },
+  "capacitance_sweep (5 V, 10 ns, no CPK)": {
+   "Cj 10 pF": {
+    "peak_mA": 29.6512709,
+    "charge_pC": 325.5890490641383,
+    "current_fwhm_ns": 11.060209266443033,
+    "light_fwhm_ns": 11.650522437006805,
+    "tail_after_pulse_pct": 3.816221760885697e-06
+   },
+   "Cj 30 pF": {
+    "peak_mA": 30.5150836,
+    "charge_pC": 303.104282628291,
+    "current_fwhm_ns": 10.179594736344844,
+    "light_fwhm_ns": 11.024698483972472,
+    "tail_after_pulse_pct": 0.004125723708877869
+   },
+   "Cj 100 pF": {
+    "peak_mA": 29.6454832,
+    "charge_pC": 190.18018865341602,
+    "current_fwhm_ns": 6.527908197931371,
+    "light_fwhm_ns": 8.05454871306336,
+    "tail_after_pulse_pct": 0.5153602322290782
+   },
+   "Cj 30 pF + Zener 30 pF (UV3TZ)": {
+    "peak_mA": 29.73862,
+    "charge_pC": 274.24454329637865,
+    "current_fwhm_ns": 9.268033346555152,
+    "light_fwhm_ns": 10.216003330619332,
+    "tail_after_pulse_pct": 0.02564609117738822
+   }
+  },
+  "amplitude_sweep (10 ns, Cj 30 pF)": {
+   "4.0 V": {
+    "peak_mA": 14.9669781,
+    "charge_pC": 137.90267136219444,
+    "current_fwhm_ns": 9.374506838285136,
+    "light_fwhm_ns": 10.299446101914992,
+    "tail_after_pulse_pct": 0.0005291237281458553
+   },
+   "5.0 V": {
+    "peak_mA": 30.5150836,
+    "charge_pC": 303.104282628291,
+    "current_fwhm_ns": 10.179594736344844,
+    "light_fwhm_ns": 11.024698483972472,
+    "tail_after_pulse_pct": 0.004125723708877869
+   },
+   "6.0 V": {
+    "peak_mA": 45.969772899999995,
+    "charge_pC": 479.61162719145625,
+    "current_fwhm_ns": 10.632384228073587,
+    "light_fwhm_ns": 11.423243811787119,
+    "tail_after_pulse_pct": 0.01766661905578826
+   },
+   "8.0 V": {
+    "peak_mA": 76.253013,
+    "charge_pC": 847.4286396648962,
+    "current_fwhm_ns": 11.162481966896465,
+    "light_fwhm_ns": 11.869650285559848,
+    "tail_after_pulse_pct": 0.09334421840985592
+   }
+  }
+ },
+ "evb": {
+  "coupling 0.95": {
+   "fwhm_ns": 6.486357322010035,
+   "peak_uV": 113.40761535116413
+  },
+  "coupling 0.98": {
+   "fwhm_ns": 4.245036405271254,
+   "peak_uV": 151.61699799061904
+  },
+  "coupling 0.99": {
+   "fwhm_ns": 3.151098647612706,
+   "peak_uV": 179.60979349813823
+  },
+  "coupling 0.995": {
+   "fwhm_ns": 2.436667685649193,
+   "peak_uV": 204.23014132000472
+  }
+ }
+}

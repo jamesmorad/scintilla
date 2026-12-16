@@ -1,0 +1,730 @@
+{
+ "nodes": {
+  "box_body": {
+   "label": "Enclosure",
+   "detail": "Hammond 1550Z124, cast aluminium, 222.5 × 146.5 × 55 mm",
+   "kind": "enclosure"
+  },
+  "box_lid": {
+   "label": "Lid",
+   "detail": "Gasketed, six M4 countersunk screws",
+   "kind": "enclosure"
+  },
+  "bnc_led": {
+   "label": "LED drive",
+   "detail": "BNC jack–jack bulkhead, Amphenol 31-220N-RFX",
+   "kind": "feedthrough"
+  },
+  "adapter_led": {
+   "label": "LED drive",
+   "detail": "BNC plug to SMA jack, RF Solutions ADP-SMAF-BNCM",
+   "kind": "feedthrough"
+  },
+  "m8_i2c": {
+   "label": "I²C",
+   "detail": "M8 4-pin receptacle, NorComp 855-004-103R004",
+   "kind": "feedthrough"
+  },
+  "bnc_bias": {
+   "label": "Bias",
+   "detail": "BNC jack–jack bulkhead, Amphenol 31-220N-RFX",
+   "kind": "feedthrough"
+  },
+  "adapter_bias": {
+   "label": "Bias",
+   "detail": "BNC plug to SMA jack, RF Solutions ADP-SMAF-BNCM",
+   "kind": "feedthrough"
+  },
+  "bnc_std": {
+   "label": "Standard output",
+   "detail": "BNC jack–jack bulkhead, Amphenol 31-220N-RFX",
+   "kind": "feedthrough"
+  },
+  "adapter_std": {
+   "label": "Standard output",
+   "detail": "BNC plug to SMA jack, RF Solutions ADP-SMAF-BNCM",
+   "kind": "feedthrough"
+  },
+  "bnc_fast": {
+   "label": "Fast output",
+   "detail": "BNC jack–jack bulkhead, Amphenol 31-220N-RFX",
+   "kind": "feedthrough"
+  },
+  "adapter_fast": {
+   "label": "Fast output",
+   "detail": "BNC plug to SMA jack, RF Solutions ADP-SMAF-BNCM",
+   "kind": "feedthrough"
+  },
+  "base_plate": {
+   "label": "Base plate and rail",
+   "detail": "3D printed, black PETG or ASA",
+   "kind": "printed",
+   "stl": "mechanical/dark_box/stl/base_plate.stl"
+  },
+  "breakout_frame": {
+   "label": "Breakout frame",
+   "detail": "3D printed, black PETG or ASA",
+   "kind": "printed",
+   "stl": "mechanical/dark_box/stl/breakout_frame.stl"
+  },
+  "crystal_collar": {
+   "label": "Crystal collar",
+   "detail": "3D printed, black PETG or ASA",
+   "kind": "printed",
+   "stl": "mechanical/dark_box/stl/crystal_collar.stl"
+  },
+  "led_carriage": {
+   "label": "LED carriage",
+   "detail": "3D printed, black PETG or ASA",
+   "kind": "printed",
+   "stl": "mechanical/dark_box/stl/led_carriage.stl"
+  },
+  "pinhole_slider": {
+   "label": "Pinhole slider",
+   "detail": "3D printed, black PETG or ASA",
+   "kind": "printed",
+   "stl": "mechanical/dark_box/stl/pinhole_slider.stl"
+  },
+  "source_carriage": {
+   "label": "Source carriage",
+   "detail": "3D printed, black PETG or ASA",
+   "kind": "printed",
+   "stl": "mechanical/dark_box/stl/source_carriage.stl"
+  },
+  "salt_tub": {
+   "label": "Salt tub (KCl source)",
+   "detail": "3D printed, black PETG or ASA",
+   "kind": "printed",
+   "stl": "mechanical/dark_box/stl/salt_tub.stl"
+  },
+  "salt_lid": {
+   "label": "Salt tub lid",
+   "detail": "3D printed, black PETG or ASA",
+   "kind": "printed",
+   "stl": "mechanical/dark_box/stl/salt_lid.stl"
+  },
+  "feedthrough_plate": {
+   "label": "Feedthrough plate",
+   "detail": "3D printed, black PETG or ASA",
+   "kind": "printed",
+   "stl": "mechanical/dark_box/stl/feedthrough_plate.stl"
+  },
+  "hw_frame_inserts": {
+   "label": "M3 heat-set inserts",
+   "detail": "4 in the frame corners, pressed in from the board side",
+   "kind": "hardware"
+  },
+  "hw_breakout_screws": {
+   "label": "Breakout screws",
+   "detail": "4 × M3 × 6 socket head, black, from the jack side through the board into the frame",
+   "kind": "hardware"
+  },
+  "hw_plate_screws": {
+   "label": "Base plate screws",
+   "detail": "4 × M4 × 10 socket head, black, through the plate's caps into the box's floor bosses (tapped M4)",
+   "kind": "hardware"
+  },
+  "hw_plate_inserts": {
+   "label": "M3 heat-set inserts",
+   "detail": "2 in the base plate, under the frame foot",
+   "kind": "hardware"
+  },
+  "hw_foot_screws": {
+   "label": "Frame foot screws",
+   "detail": "2 × M3 × 6 socket head, black, down through the foot into the base plate",
+   "kind": "hardware"
+  },
+  "hw_standoffs": {
+   "label": "Module standoffs",
+   "detail": "2 × Würth 970060244, M2 female-female, 6 mm, between breakout and module",
+   "kind": "hardware"
+  },
+  "hw_module_screws": {
+   "label": "Module screws",
+   "detail": "2 × M2 × 4 socket head, black, from the jack side into the standoffs",
+   "kind": "hardware"
+  },
+  "hw_collar_screws": {
+   "label": "Collar screws",
+   "detail": "2 × M2 × 16 socket head, black, through the collar and module into the standoffs",
+   "kind": "hardware"
+  },
+  "hw_led_screws": {
+   "label": "LED board screws",
+   "detail": "2 × M2 × 6 socket head, black, self-tapping into the carriage",
+   "kind": "hardware"
+  },
+  "hw_clamp_inserts": {
+   "label": "M3 heat-set inserts",
+   "detail": "1 in each rail foot, for the clamp screw",
+   "kind": "hardware"
+  },
+  "hw_clamp_screws": {
+   "label": "Rail clamp screws",
+   "detail": "M3 × 8 socket head, black, one per rail foot, tip bears on the rail",
+   "kind": "hardware"
+  },
+  "hw_source_clamp_insert": {
+   "label": "M3 heat-set insert",
+   "detail": "1 in the source carriage foot, for the clamp screw",
+   "kind": "hardware"
+  },
+  "hw_source_clamp_screw": {
+   "label": "Rail clamp screw",
+   "detail": "M3 × 8 socket head, black, tip bears on the rail",
+   "kind": "hardware"
+  },
+  "hw_salt_inserts": {
+   "label": "M3 heat-set inserts",
+   "detail": "4 in the salt tub's corner posts, for the lid",
+   "kind": "hardware"
+  },
+  "hw_salt_screws": {
+   "label": "Salt tub lid screws",
+   "detail": "M3 × 8 socket head, black",
+   "kind": "hardware"
+  },
+  "crystal": {
+   "label": "CsI(Tl) crystal",
+   "detail": "10 mm cube, PTFE wrapped, on the SiPM",
+   "kind": "crystal"
+  },
+  "source": {
+   "label": "Check source",
+   "detail": "1 in disc, 20 mm from the crystal face as shown; the carriage slides on the rail",
+   "kind": "source"
+  },
+  "breakout_layer0": {
+   "label": "Breakout",
+   "kind": "pcb",
+   "board": "breakout"
+  },
+  "breakout_layer1": {
+   "label": "Breakout",
+   "kind": "pcb",
+   "board": "breakout"
+  },
+  "breakout_layer2": {
+   "label": "Breakout",
+   "kind": "pcb",
+   "board": "breakout"
+  },
+  "breakout_layer3": {
+   "label": "Breakout",
+   "kind": "pcb",
+   "board": "breakout"
+  },
+  "breakout__C1": {
+   "label": "C1",
+   "kind": "component",
+   "board": "breakout",
+   "value": "100n 100V X7R",
+   "footprint": "C_0805_2012Metric",
+   "mpn": "C2012X7R2A104K125AA",
+   "manufacturer": "TDK Corporation",
+   "description": "CAP CER 0.1UF 100V X7R 0805",
+   "dnp": false
+  },
+  "breakout__C2": {
+   "label": "C2",
+   "kind": "component",
+   "board": "breakout",
+   "value": "10u 10V",
+   "footprint": "C_0805_2012Metric",
+   "mpn": "GRM21BR61E106KA73L",
+   "manufacturer": "Murata Electronics",
+   "description": "CAP CER 10UF 25V X5R 0805",
+   "dnp": false
+  },
+  "breakout__C3": {
+   "label": "C3",
+   "kind": "component",
+   "board": "breakout",
+   "value": "100n",
+   "footprint": "C_0805_2012Metric",
+   "mpn": "CL21B104KBCNNNC",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "description": "CAP CER 0.1UF 50V X7R 0805",
+   "dnp": false
+  },
+  "breakout__D1": {
+   "label": "D1",
+   "kind": "component",
+   "board": "breakout",
+   "value": "1N4148W",
+   "footprint": "D_SOD-123",
+   "mpn": "1N4148W-E3-08",
+   "manufacturer": "Vishay General Semiconductor - Diodes Division",
+   "description": "DIODE 100V 150MA SOD123",
+   "dnp": false
+  },
+  "breakout__J1": {
+   "label": "J1",
+   "kind": "component",
+   "board": "breakout",
+   "value": "STD",
+   "footprint": "SMA_Amphenol_132134_Vertical",
+   "mpn": "132134",
+   "manufacturer": "Amphenol RF",
+   "description": "CONN SMA JACK STR 50OHM PCB TH",
+   "dnp": false
+  },
+  "breakout__J2": {
+   "label": "J2",
+   "kind": "component",
+   "board": "breakout",
+   "value": "FAST",
+   "footprint": "SMA_Amphenol_132134_Vertical",
+   "mpn": "132134",
+   "manufacturer": "Amphenol RF",
+   "description": "CONN SMA JACK STR 50OHM PCB TH",
+   "dnp": false
+  },
+  "breakout__J3": {
+   "label": "J3",
+   "kind": "component",
+   "board": "breakout",
+   "value": "BIAS in",
+   "footprint": "SMA_Amphenol_132134_Vertical",
+   "mpn": "132134",
+   "manufacturer": "Amphenol RF",
+   "description": "CONN SMA JACK STR 50OHM PCB TH",
+   "dnp": false
+  },
+  "breakout__J4": {
+   "label": "J4",
+   "kind": "component",
+   "board": "breakout",
+   "value": "Qwiic",
+   "footprint": "JST_SH_BM04B-SRSS-TB_1x04-1MP_P1.00mm_Vertical",
+   "mpn": "BM04B-SRSS-TB",
+   "manufacturer": "JST Sales America Inc.",
+   "description": "CONN HEADER 4POS 1MM VERT SMD (QWIIC)",
+   "dnp": false
+  },
+  "breakout__JA": {
+   "label": "JA",
+   "kind": "component",
+   "board": "breakout",
+   "value": "J_A socket",
+   "footprint": "Samtec_TFM-104-01-L-D",
+   "mpn": "TFM-104-01-L-D",
+   "manufacturer": "Samtec Inc.",
+   "description": "CONN HEADER SHROUDED 8POS 1.27MM 2ROW TH GOLD",
+   "dnp": false
+  },
+  "breakout__JD": {
+   "label": "JD",
+   "kind": "component",
+   "board": "breakout",
+   "value": "J_D socket",
+   "footprint": "Samtec_TFM-103-01-L-D",
+   "mpn": "TFM-103-01-L-D",
+   "manufacturer": "Samtec Inc.",
+   "description": "CONN HEADER SHROUDED 6POS 1.27MM 2ROW TH GOLD",
+   "dnp": false
+  },
+  "breakout__R3": {
+   "label": "R3",
+   "kind": "component",
+   "board": "breakout",
+   "value": "4.7k",
+   "footprint": "R_0805_2012Metric",
+   "mpn": "RC0805FR-074K7L",
+   "manufacturer": "YAGEO",
+   "description": "RES 4.7K 1% 1/8W 0805",
+   "dnp": false
+  },
+  "breakout__R4": {
+   "label": "R4",
+   "kind": "component",
+   "board": "breakout",
+   "value": "4.7k",
+   "footprint": "R_0805_2012Metric",
+   "mpn": "RC0805FR-074K7L",
+   "manufacturer": "YAGEO",
+   "description": "RES 4.7K 1% 1/8W 0805",
+   "dnp": false
+  },
+  "module_layer0": {
+   "label": "Module",
+   "kind": "pcb",
+   "board": "module"
+  },
+  "module_layer1": {
+   "label": "Module",
+   "kind": "pcb",
+   "board": "module"
+  },
+  "module_layer2": {
+   "label": "Module",
+   "kind": "pcb",
+   "board": "module"
+  },
+  "module_layer3": {
+   "label": "Module",
+   "kind": "pcb",
+   "board": "module"
+  },
+  "module__C1": {
+   "label": "C1",
+   "kind": "component",
+   "board": "module",
+   "value": "1u 100V X7R",
+   "footprint": "C_1206_3216Metric",
+   "mpn": "C3216X7R2A105K160AA",
+   "manufacturer": "TDK Corporation",
+   "description": "CAP CER 1UF 100V X7R 1206",
+   "dnp": false
+  },
+  "module__C2": {
+   "label": "C2",
+   "kind": "component",
+   "board": "module",
+   "value": "1u 50V X7R",
+   "footprint": "C_0805_2012Metric",
+   "mpn": "CC0805KKX7R9BB105",
+   "manufacturer": "YAGEO",
+   "description": "CAP CER 1UF 50V X7R 0805",
+   "dnp": false
+  },
+  "module__C3": {
+   "label": "C3",
+   "kind": "component",
+   "board": "module",
+   "value": "1n 100V C0G",
+   "footprint": "C_0603_1608Metric",
+   "mpn": "C1608C0G2A102J080AA",
+   "manufacturer": "TDK Corporation",
+   "description": "CAP CER 1000PF 100V C0G 0603",
+   "dnp": false
+  },
+  "module__C4": {
+   "label": "C4",
+   "kind": "component",
+   "board": "module",
+   "value": "1u 50V X7R",
+   "footprint": "C_0805_2012Metric",
+   "mpn": "CC0805KKX7R9BB105",
+   "manufacturer": "YAGEO",
+   "description": "CAP CER 1UF 50V X7R 0805",
+   "dnp": false
+  },
+  "module__C5": {
+   "label": "C5",
+   "kind": "component",
+   "board": "module",
+   "value": "100n",
+   "footprint": "C_0603_1608Metric",
+   "mpn": "CC0603KRX7R9BB104",
+   "manufacturer": "YAGEO",
+   "description": "CAP CER 0.1UF 50V X7R 0603",
+   "dnp": false
+  },
+  "module__C6": {
+   "label": "C6",
+   "kind": "component",
+   "board": "module",
+   "value": "100n",
+   "footprint": "C_0603_1608Metric",
+   "mpn": "CC0603KRX7R9BB104",
+   "manufacturer": "YAGEO",
+   "description": "CAP CER 0.1UF 50V X7R 0603",
+   "dnp": false
+  },
+  "module__C7": {
+   "label": "C7",
+   "kind": "component",
+   "board": "module",
+   "value": "100n",
+   "footprint": "C_0603_1608Metric",
+   "mpn": "CC0603KRX7R9BB104",
+   "manufacturer": "YAGEO",
+   "description": "CAP CER 0.1UF 50V X7R 0603",
+   "dnp": false
+  },
+  "module__C8": {
+   "label": "C8",
+   "kind": "component",
+   "board": "module",
+   "value": "100n",
+   "footprint": "C_0603_1608Metric",
+   "mpn": "CC0603KRX7R9BB104",
+   "manufacturer": "YAGEO",
+   "description": "CAP CER 0.1UF 50V X7R 0603",
+   "dnp": false
+  },
+  "module__D1": {
+   "label": "D1",
+   "kind": "component",
+   "board": "module",
+   "value": "MicroFJ-60035-TSV",
+   "footprint": "MicroFJ-60035-TSV",
+   "mpn": "MICROFJ-60035-TSV-TR",
+   "manufacturer": "onsemi",
+   "description": "SiPM 6MM 35UM J-SERIES TSV BGA36",
+   "dnp": false
+  },
+  "module__JA": {
+   "label": "JA",
+   "kind": "component",
+   "board": "module",
+   "value": "J_A analog",
+   "footprint": "Samtec_SFMC-104-01-L-D",
+   "mpn": "SFMC-104-01-L-D",
+   "manufacturer": "Samtec Inc.",
+   "description": "CONN RCPT 8POS 1.27MM 2ROW TH GOLD",
+   "dnp": false
+  },
+  "module__JD": {
+   "label": "JD",
+   "kind": "component",
+   "board": "module",
+   "value": "J_D digital",
+   "footprint": "Samtec_SFMC-103-01-L-D",
+   "mpn": "SFMC-103-01-L-D",
+   "manufacturer": "Samtec Inc.",
+   "description": "CONN RCPT 6POS 1.27MM 2ROW TH GOLD",
+   "dnp": false
+  },
+  "module__R1": {
+   "label": "R1",
+   "kind": "component",
+   "board": "module",
+   "value": "1k",
+   "footprint": "R_0805_2012Metric",
+   "mpn": "RC0805FR-071KL",
+   "manufacturer": "YAGEO",
+   "description": "RES 1K 1% 1/8W 0805",
+   "dnp": false
+  },
+  "module__R2": {
+   "label": "R2",
+   "kind": "component",
+   "board": "module",
+   "value": "470",
+   "footprint": "R_0805_2012Metric",
+   "mpn": "RC0805FR-07470RL",
+   "manufacturer": "YAGEO",
+   "description": "RES 470 1% 1/8W 0805",
+   "dnp": false
+  },
+  "module__R3": {
+   "label": "R3",
+   "kind": "component",
+   "board": "module",
+   "value": "1.00k 0.1%",
+   "footprint": "R_0805_2012Metric",
+   "mpn": "RG2012P-102-B-T5",
+   "manufacturer": "Susumu",
+   "description": "RES 1K 0.1% 25PPM 1/8W 0805",
+   "dnp": false
+  },
+  "module__R7": {
+   "label": "R7",
+   "kind": "component",
+   "board": "module",
+   "value": "10k",
+   "footprint": "R_0603_1608Metric",
+   "mpn": "RC0603FR-0710KL",
+   "manufacturer": "YAGEO",
+   "description": "RES 10K 1% 1/10W 0603",
+   "dnp": false
+  },
+  "module__U2": {
+   "label": "U2",
+   "kind": "component",
+   "board": "module",
+   "value": "ADS1115IDGS",
+   "footprint": "TSSOP-10_3x3mm_P0.5mm",
+   "mpn": "ADS1115IDGSR",
+   "manufacturer": "Texas Instruments",
+   "description": "IC ADC 16BIT SIGMA-DELTA 10VSSOP",
+   "dnp": false
+  },
+  "module__U3": {
+   "label": "U3",
+   "kind": "component",
+   "board": "module",
+   "value": "SHT40-AD1B",
+   "footprint": "Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad",
+   "mpn": "SHT40-AD1B-R2",
+   "manufacturer": "Sensirion AG",
+   "description": "SENSOR HUMIDITY/TEMP I2C 0x44 DFN-4",
+   "dnp": false
+  },
+  "module__U4": {
+   "label": "U4",
+   "kind": "component",
+   "board": "module",
+   "value": "24AA02E48T-I/OT",
+   "footprint": "SOT-23-5",
+   "mpn": "24AA02E48T-I/OT",
+   "manufacturer": "Microchip Technology",
+   "description": "IC EEPROM 2KBIT I2C EUI-48 SOT23-5",
+   "dnp": false
+  },
+  "led_board_layer0": {
+   "label": "Led board",
+   "kind": "pcb",
+   "board": "led_board"
+  },
+  "led_board_layer1": {
+   "label": "Led board",
+   "kind": "pcb",
+   "board": "led_board"
+  },
+  "led_board_layer2": {
+   "label": "Led board",
+   "kind": "pcb",
+   "board": "led_board"
+  },
+  "led_board_layer3": {
+   "label": "Led board",
+   "kind": "pcb",
+   "board": "led_board"
+  },
+  "led_board__D1": {
+   "label": "D1",
+   "kind": "component",
+   "board": "led_board",
+   "value": "LED 3mm (see note)",
+   "footprint": "LED_D3.0mm",
+   "mpn": "UV3TZ-405-15",
+   "manufacturer": "Bivar Inc.",
+   "description": "LED 405NM 3MM WATER CLEAR 15DEG (alt: WP710A10ZGC green)",
+   "dnp": false
+  },
+  "led_board__J1": {
+   "label": "J1",
+   "kind": "component",
+   "board": "led_board",
+   "value": "SMA edge",
+   "footprint": "SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount",
+   "mpn": "SMA-J-P-H-ST-EM1",
+   "manufacturer": "Samtec Inc.",
+   "description": "CONN SMA JACK STR 50OHM EDGE MOUNT",
+   "dnp": false
+  },
+  "led_board__RS": {
+   "label": "RS",
+   "kind": "component",
+   "board": "led_board",
+   "value": "33R 0805",
+   "footprint": "R_0805_2012Metric",
+   "mpn": "RC0805FR-0733RL",
+   "manufacturer": "YAGEO",
+   "description": "RES 33 1% 1/8W 0805",
+   "dnp": false
+  },
+  "led_board__RT1": {
+   "label": "RT1",
+   "kind": "component",
+   "board": "led_board",
+   "value": "100R 0805",
+   "footprint": "R_0805_2012Metric",
+   "mpn": "RC0805FR-07100RL",
+   "manufacturer": "YAGEO",
+   "description": "RES 100 1% 1/8W 0805",
+   "dnp": false
+  },
+  "led_board__RT2": {
+   "label": "RT2",
+   "kind": "component",
+   "board": "led_board",
+   "value": "100R 0805",
+   "footprint": "R_0805_2012Metric",
+   "mpn": "RC0805FR-07100RL",
+   "manufacturer": "YAGEO",
+   "description": "RES 100 1% 1/8W 0805",
+   "dnp": false
+  }
+ },
+ "boards": {
+  "breakout": {
+   "components": 12
+  },
+  "module": {
+   "components": 18
+  },
+  "led_board": {
+   "components": 5
+  }
+ },
+ "setups": {
+  "disc": {
+   "show": [
+    "crystal",
+    "crystal_collar",
+    "source_carriage",
+    "source",
+    "hw_collar_screws",
+    "hw_source_clamp_insert",
+    "hw_source_clamp_screw"
+   ],
+   "hide": [
+    "led_carriage",
+    "pinhole_slider",
+    "led_board",
+    "hw_led_screws",
+    "hw_clamp_inserts",
+    "hw_clamp_screws",
+    "salt_tub",
+    "salt_lid",
+    "hw_salt_inserts",
+    "hw_salt_screws"
+   ]
+  },
+  "salt": {
+   "show": [
+    "crystal",
+    "crystal_collar",
+    "hw_collar_screws",
+    "salt_tub",
+    "salt_lid",
+    "hw_salt_inserts",
+    "hw_salt_screws"
+   ],
+   "hide": [
+    "led_carriage",
+    "pinhole_slider",
+    "led_board",
+    "hw_led_screws",
+    "hw_clamp_inserts",
+    "hw_clamp_screws",
+    "source_carriage",
+    "source",
+    "hw_source_clamp_insert",
+    "hw_source_clamp_screw"
+   ]
+  },
+  "calibration": {
+   "show": [
+    "led_carriage",
+    "pinhole_slider",
+    "led_board",
+    "hw_led_screws",
+    "hw_clamp_inserts",
+    "hw_clamp_screws"
+   ],
+   "hide": [
+    "crystal",
+    "crystal_collar",
+    "source_carriage",
+    "source",
+    "hw_collar_screws",
+    "hw_source_clamp_insert",
+    "hw_source_clamp_screw",
+    "salt_tub",
+    "salt_lid",
+    "hw_salt_inserts",
+    "hw_salt_screws"
+   ]
+  }
+ },
+ "axis": {
+  "x": 109.71000000000001,
+  "y": 69.25,
+  "z": 25.05
+ }
+}

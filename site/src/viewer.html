@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{> head}}
+<title>Assembly · Scintilla</title>
+<meta name="description" content="Interactive 3D model of the Scintilla gamma-ray spectrometer in its dark box.">
+{{> three}}
+<style>body { overflow: hidden; } .stage.full .hud.top-left { top: 72px; }</style>
+</head>
+<body>
+{{viewer_full}}
+<script type="module">
+import { mount } from "./{{root}}js/viewer.js";
+mount(document.querySelector("[data-viewer]"), { base: "./{{root}}assets/" });
+</script>
+</body>
+</html>

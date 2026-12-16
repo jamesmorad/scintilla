@@ -1,0 +1,7 @@
+"References","Value","Manufacturer","MPN","Description","Footprint","Qty","DNP"
+"CPK?","10-100p (DNP)","YAGEO","CC0805JRNPO9BN470","CAP CER 47PF 50V C0G 0805 (DNP, value to tune)","Capacitor_SMD:C_0805_2012Metric","1","DNP"
+"D1","LED 3mm (see note)","Bivar Inc.","UV3TZ-405-15","LED 405NM 3MM WATER CLEAR 15DEG (alt: WP710A10ZGC green)","LED_THT:LED_D3.0mm","1",""
+"D2","Schottky (DNP)","onsemi","BAT54HT1G","DIODE SCHOTTKY 30V 200MA SOD323 (DNP)","Diode_SMD:D_SOD-323","1","DNP"
+"J1","SMA edge","Samtec Inc.","SMA-J-P-H-ST-EM1","CONN SMA JACK STR 50OHM EDGE MOUNT","Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount","1",""
+"RS?","33R 0805","YAGEO","RC0805FR-0733RL","RES 33 1% 1/8W 0805","Resistor_SMD:R_0805_2012Metric","1",""
+"RT1,RT2","100R 0805","YAGEO","RC0805FR-07100RL","RES 100 1% 1/8W 0805","Resistor_SMD:R_0805_2012Metric","2",""

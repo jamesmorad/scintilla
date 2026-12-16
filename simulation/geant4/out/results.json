@@ -1,0 +1,35 @@
+{
+ "disc": {
+  "gammas_per_s": 31487.0,
+  "primaries": 4000000,
+  "events_in_crystal": 14500,
+  "full_energy_per_gamma": 0.00081275,
+  "peak_window_kev": [
+   622.3126318942092,
+   701.0013681057909
+  ],
+  "peak_rate_per_s": 24.55198825,
+  "full_energy_rate_per_s": 25.59105925,
+  "total_rate_per_s": 114.140375
+ },
+ "salt": {
+  "gammas_per_s": 565.4945195764323,
+  "primaries": 20000000,
+  "events_in_crystal": 18920,
+  "full_energy_per_gamma": 5e-05,
+  "peak_window_kev": [
+   1402.339638168629,
+   1519.2603618313708
+  ],
+  "peak_rate_per_s": 0.027483033651414607,
+  "full_energy_rate_per_s": 0.028274725978821615,
+  "total_rate_per_s": 0.534957815519305,
+  "salt_grams": 320.3707265,
+  "hours_to_5_sigma": {
+   "B=0/s": 0.25268114621280174,
+   "B=0.01/s": 0.4365626997688778,
+   "B=0.03/s": 0.8043258068810298,
+   "B=0.1/s": 2.0914966817735623
+  }
+ }
+}

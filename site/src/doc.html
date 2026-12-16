@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{> head}}
+<title>{{title}} · Scintilla</title>
+<meta name="description" content="{{description}}">
+</head>
+<body class="doc">
+{{> header}}
+<div class="wrap doc-layout">
+  <aside class="side" aria-label="Documentation">
+    {{sidebar}}
+  </aside>
+  <main id="main" class="prose">
+    <span class="eyebrow">{{group}}</span>
+    <h1>{{title}}</h1>
+    {{body}}
+    <nav class="pager" aria-label="Pages">{{pager}}</nav>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <h4>On this page</h4>
+    {{toc}}
+    <a class="src" href="{{source}}">View source</a>
+  </aside>
+</div>
+{{> footer}}
+</body>
+</html>

@@ -1,0 +1,42 @@
+Quantity,Manufacturer Part Number,Manufacturer,Description,Customer Reference
+1,C3216X7R2A105K160AA,TDK Corporation,CAP CER 1UF 100V X7R 1206,module: C1
+2,CC0805KKX7R9BB105,YAGEO,CAP CER 1UF 50V X7R 0805,"module: C2,C4"
+1,C1608C0G2A102J080AA,TDK Corporation,CAP CER 1000PF 100V C0G 0603,module: C3
+4,CC0603KRX7R9BB104,YAGEO,CAP CER 0.1UF 50V X7R 0603,"module: C5,C6,C7,C8"
+1,MICROFJ-60035-TSV-TR,onsemi,SiPM 6MM 35UM J-SERIES TSV BGA36,module: D1
+1,SFMC-104-01-L-D,Samtec Inc.,CONN RCPT 8POS 1.27MM 2ROW TH GOLD,module: JA
+1,SFMC-103-01-L-D,Samtec Inc.,CONN RCPT 6POS 1.27MM 2ROW TH GOLD,module: JD
+1,RC0805FR-071KL,YAGEO,RES 1K 1% 1/8W 0805,module: R1
+1,RC0805FR-07470RL,YAGEO,RES 470 1% 1/8W 0805,module: R2
+1,RG2012P-102-B-T5,Susumu,RES 1K 0.1% 25PPM 1/8W 0805,module: R3
+1,RC0603FR-0710KL,YAGEO,RES 10K 1% 1/10W 0603,module: R7
+1,ADS1115IDGSR,Texas Instruments,IC ADC 16BIT SIGMA-DELTA 10VSSOP,module: U2
+1,SHT40-AD1B-R2,Sensirion AG,SENSOR HUMIDITY/TEMP I2C 0x44 DFN-4,module: U3
+1,24AA02E48T-I/OT,Microchip Technology,IC EEPROM 2KBIT I2C EUI-48 SOT23-5,module: U4
+1,C2012X7R2A104K125AA,TDK Corporation,CAP CER 0.1UF 100V X7R 0805,breakout: C1
+1,GRM21BR61E106KA73L,Murata Electronics,CAP CER 10UF 25V X5R 0805,breakout: C2
+1,CL21B104KBCNNNC,Samsung Electro-Mechanics,CAP CER 0.1UF 50V X7R 0805,breakout: C3
+1,1N4148W-E3-08,Vishay General Semiconductor - Diodes Division,DIODE 100V 150MA SOD123,breakout: D1
+3,132134,Amphenol RF,CONN SMA JACK STR 50OHM PCB TH,"breakout: J1,J2,J3"
+1,BM04B-SRSS-TB,JST Sales America Inc.,CONN HEADER 4POS 1MM VERT SMD (QWIIC),breakout: J4
+1,TFM-104-01-L-D,Samtec Inc.,CONN HEADER SHROUDED 8POS 1.27MM 2ROW TH GOLD,breakout: JA
+1,TFM-103-01-L-D,Samtec Inc.,CONN HEADER SHROUDED 6POS 1.27MM 2ROW TH GOLD,breakout: JD
+2,RC0805FR-074K7L,YAGEO,RES 4.7K 1% 1/8W 0805,"breakout: R3,R4"
+1,UV3TZ-405-15,Bivar Inc.,LED 405NM 3MM WATER CLEAR 15DEG (alt: WP710A10ZGC green),led_board: D1
+1,SMA-J-P-H-ST-EM1,Samtec Inc.,CONN SMA JACK STR 50OHM EDGE MOUNT,led_board: J1
+1,RC0805FR-0733RL,YAGEO,RES 33 1% 1/8W 0805,led_board: RS
+2,RC0805FR-07100RL,YAGEO,RES 100 1% 1/8W 0805,"led_board: RT1,RT2"
+1,WP710A10ZGC,Kingbright,LED GREEN 525NM 3MM CLEAR (second LED for the LED board),not on a board
+5,CC0805JRNPO9BN220,YAGEO,CAP CER 22PF 50V C0G 0805 (LED board CPK tuning spare),not on a board
+5,CC0805JRNPO9BN470,YAGEO,"CAP CER 47PF 50V C0G 0805 (LED board CPK, not fitted by default)",not on a board
+5,CC0805JRNPO9BN101,YAGEO,CAP CER 100PF 50V C0G 0805 (LED board CPK tuning spare),not on a board
+1,TS391SNL,Chip Quik Inc.,SOLDER PASTE SAC305 T4 NO-CLEAN 5CC (module reflow),not on a board
+1,855-004-103R004,NorComp Inc.,CONN M8 4POS MALE PANEL REAR MOUNT SOLDER CUP (dark box I2C feedthrough),not on a board
+1,8-04AFFM-SL7A01,Amphenol LTW,"CBL M8 4POS FEMALE TO WIRE 1M (dark box I2C, outside run)",not on a board
+2,5384,Adafruit Industries LLC,STEMMA QT/QWIIC CABLE 300MM (cut in half: Qwiic pigtails for the M8 feedthrough),not on a board
+1,1550Z124,Hammond Manufacturing,BOX AL 222.5X146.5X55MM GASKETED (dark box),not on a board
+4,31-220N-RFX,Amphenol RF,"ADAPT BNC JACK-JACK BULKHEAD 50 OHM (LED, BIAS, STD, FAST feedthroughs)",not on a board
+4,ADP-SMAF-BNCM,RF Solutions,ADAPT BNC PLUG TO SMA JACK (inside face of each bulkhead),not on a board
+3,135101-01-06.00,Amphenol RF,"COAX CBL SMA PLUG-PLUG RG316 6IN (wall adapter to breakout: BIAS, STD, FAST)",not on a board
+1,135103-01-M0.25,Amphenol RF,COAX CBL SMA PLUG TO R/A PLUG RG316 250MM (wall adapter to LED board),not on a board
+4,970060244,Würth Elektronik,STANDOFF HEX M2 F-F BRASS 6MM (module to breakout through H5/H6; crystal collar screws in),not on a board

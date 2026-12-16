@@ -1,0 +1,32 @@
+<div class="stage {{stage_class}}" data-viewer>
+  <canvas aria-label="Interactive 3D model of the detector in its dark box"></canvas>
+  <div data-status>Loading model</div>
+  {{brand}}
+  <div class="hud top-left">
+    <div class="seg" role="group" aria-label="Set-up">
+      <button type="button" data-setup="disc" aria-pressed="true">Standard disc source</button>
+      <button type="button" data-setup="salt" aria-pressed="false">KCl salt source</button>
+      <button type="button" data-setup="calibration" aria-pressed="false">LED calibration</button>
+    </div>
+    <div class="chips" role="group" aria-label="Show">
+      <button type="button" data-toggle="enclosure" aria-pressed="true">Enclosure</button>
+      <button type="button" data-toggle="lid" aria-pressed="false">Lid</button>
+    </div>
+  </div>
+  <div class="hud top-right">
+    <div class="seg" role="group" aria-label="Camera">
+      <button type="button" data-view="overview" aria-pressed="true">Overview</button>
+      <button type="button" data-view="top" aria-pressed="false">Top</button>
+      <button type="button" data-view="detector" aria-pressed="false">Detector</button>
+    </div>
+  </div>
+  <div class="hud bottom-right"><span class="hint"><span class="mouse">Drag to orbit, scroll to zoom, click a part for details</span><span class="touch">Drag to orbit, pinch to zoom, tap a part for details</span></span></div>
+  <div class="tip" data-tip hidden></div>
+  <div class="card" data-card hidden>
+    <span class="eyebrow" data-eyebrow></span>
+    <h3 data-title></h3>
+    <ul data-lines></ul>
+    <span class="tag" data-dnp hidden>Not fitted</span>
+    <button type="button" data-close aria-label="Close">×</button>
+  </div>
+</div>
