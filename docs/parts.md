@@ -2,8 +2,10 @@
 
 The single source for part numbers is [`tools/parts.py`](../tools/parts.py). Each schematic symbol carries
 manufacturer, part number and description fields written from it, and KiCad copies them onto the footprints.
-`make bom` writes each board's `bom.csv` and the combined order list [`digikey_order.csv`](digikey_order.csv): one
-set of all three boards plus the dark box, cables, adapters and solder paste. The list uploads directly to a DigiKey
+`make bom` writes each board's `bom.csv` and the combined order list [`digikey_order.csv`](digikey_order.csv): parts
+for two modules and three each of the breakout and LED boards (`BUILD` in [`tools/bom.py`](../tools/bom.py); OSH Park
+supplies boards in threes), plus one dark box with its cables, adapters and solder paste. SMD resistors and capacitors
+are rounded up to ten and the small fine-pitch parts carry two spares, to allow for losses during hand assembly. The list uploads directly to a DigiKey
 list or BOM Manager.
 
 `make order-check` runs [`tools/digikey.py`](../tools/digikey.py) against DigiKey's Product Information API (v4) and
@@ -20,8 +22,8 @@ python3 tools/digikey.py search "sma jack vertical"
 ## Selection notes
 
 **SiPM solder alloy.** onsemi does not state the bump alloy of the MicroFJ TSV package. Its reflow profile (217 °C
-liquidus, 260 °C peak) implies SAC, so the module is assembled with SAC305 paste (Chip Quik TS391SNL, type 4,
-no-clean), which makes the question moot.
+liquidus, 260 °C peak) implies SAC, so the module is assembled with SAC305 paste (Chip Quik TS391SNL10, type 4,
+no-clean, 10 cc syringe, stored at room temperature), which makes the question moot.
 
 **SiPM orientation.** The glass top has no pin-1 mark. The "+" fiducial on the bump side sits next to F6, and the
 footprint repeats it in silkscreen. Check that the two line up before placing the part.
@@ -49,7 +51,9 @@ be added later. C0G spares of 22, 47 and 100 pF are on the order for tuning CPK.
 ## Availability
 
 The order list was checked against DigiKey in December 2026: every line active and in stock except the Samtec
-SFMC-103-01-L-D and the Yageo RC0805FR-07100RL, both on short backorder. Run `make order-check` for current figures.
+SFMC-103-01-L-D, on short backorder. Two lines were changed for stock: the LED board's 100 Ω termination resistors
+are Vishay CRCW0805100RFKEA (Yageo RC0805FR-07100RL was out of stock), and the paste is the 10 cc TS391SNL10 (the 5 cc
+TS391SNL was out of stock). Run `make order-check` for current figures.
 
 ## Dark box I²C feedthrough
 

@@ -61,8 +61,8 @@ CAT = {
         "D2": ("onsemi", "BAT54HT1G", "DIODE SCHOTTKY 30V 200MA SOD323 (DNP)"),
         "J1": ("Samtec Inc.", "SMA-J-P-H-ST-EM1", "CONN SMA JACK STR 50OHM EDGE MOUNT"),
         "RS": (Y, "RC0805FR-0733RL", "RES 33 1% 1/8W 0805"),
-        "RT1": (Y, "RC0805FR-07100RL", "RES 100 1% 1/8W 0805"),
-        "RT2": (Y, "RC0805FR-07100RL", "RES 100 1% 1/8W 0805"),
+        "RT1": ("Vishay Dale", "CRCW0805100RFKEA", "RES 100 1% 1/4W 0805"),
+        "RT2": ("Vishay Dale", "CRCW0805100RFKEA", "RES 100 1% 1/4W 0805"),
     },
 }
 
@@ -72,7 +72,7 @@ EXTRAS = [
     (Y, "CC0805JRNPO9BN220", "CAP CER 22PF 50V C0G 0805 (LED board CPK tuning spare)", 5),
     (Y, "CC0805JRNPO9BN470", "CAP CER 47PF 50V C0G 0805 (LED board CPK, not fitted by default)", 5),
     (Y, "CC0805JRNPO9BN101", "CAP CER 100PF 50V C0G 0805 (LED board CPK tuning spare)", 5),
-    ("Chip Quik Inc.", "TS391SNL", "SOLDER PASTE SAC305 T4 NO-CLEAN 5CC (module reflow)", 1),
+    ("Chip Quik Inc.", "TS391SNL10", "SOLDER PASTE SAC305 T4 NO-CLEAN 10CC (module reflow)", 1),
     # dark box I2C feedthrough (docs/parts.md): M8 A-coded 4-pin, rear panel mount, walls up to ~3.5 mm
     ("NorComp Inc.", "855-004-103R004", "CONN M8 4POS MALE PANEL REAR MOUNT SOLDER CUP (dark box I2C feedthrough)", 1),
     ("Amphenol LTW", "8-04AFFM-SL7A01", "CBL M8 4POS FEMALE TO WIRE 1M (dark box I2C, outside run)", 1),

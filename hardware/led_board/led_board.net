@@ -502,19 +502,19 @@
 			(ref "RT1")
 			(value "100R 0805")
 			(footprint "Resistor_SMD:R_0805_2012Metric")
-			(description "RES 100 1% 1/8W 0805")
+			(description "RES 100 1% 1/4W 0805")
 			(fields
 				(field
-					(name "Manufacturer") "YAGEO")
+					(name "Manufacturer") "Vishay Dale")
 				(field
-					(name "MPN") "RC0805FR-07100RL")
+					(name "MPN") "CRCW0805100RFKEA")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "RES 100 1% 1/8W 0805")
+					(name "Description") "RES 100 1% 1/4W 0805")
 			)
 			(libsource
 				(lib "Device")
@@ -523,11 +523,11 @@
 			)
 			(property
 				(name "Manufacturer")
-				(value "YAGEO")
+				(value "Vishay Dale")
 			)
 			(property
 				(name "MPN")
-				(value "RC0805FR-07100RL")
+				(value "CRCW0805100RFKEA")
 			)
 			(property
 				(name "Sheetname")
@@ -568,19 +568,19 @@
 			(ref "RT2")
 			(value "100R 0805")
 			(footprint "Resistor_SMD:R_0805_2012Metric")
-			(description "RES 100 1% 1/8W 0805")
+			(description "RES 100 1% 1/4W 0805")
 			(fields
 				(field
-					(name "Manufacturer") "YAGEO")
+					(name "Manufacturer") "Vishay Dale")
 				(field
-					(name "MPN") "RC0805FR-07100RL")
+					(name "MPN") "CRCW0805100RFKEA")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "RES 100 1% 1/8W 0805")
+					(name "Description") "RES 100 1% 1/4W 0805")
 			)
 			(libsource
 				(lib "Device")
@@ -589,11 +589,11 @@
 			)
 			(property
 				(name "Manufacturer")
-				(value "YAGEO")
+				(value "Vishay Dale")
 			)
 			(property
 				(name "MPN")
-				(value "RC0805FR-07100RL")
+				(value "CRCW0805100RFKEA")
 			)
 			(property
 				(name "Sheetname")

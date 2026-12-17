@@ -1424,7 +1424,7 @@
 				)
 			)
 		)
-		(property "Description" "RES 100 1% 1/8W 0805"
+		(property "Description" "RES 100 1% 1/4W 0805"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -1447,7 +1447,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "Vishay Dale"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1458,7 +1458,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0805FR-07100RL"
+		(property "MPN" "CRCW0805100RFKEA"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1762,7 +1762,7 @@
 				)
 			)
 		)
-		(property "Description" "RES 100 1% 1/8W 0805"
+		(property "Description" "RES 100 1% 1/4W 0805"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -1785,7 +1785,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "Vishay Dale"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1796,7 +1796,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0805FR-07100RL"
+		(property "MPN" "CRCW0805100RFKEA"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)

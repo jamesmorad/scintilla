@@ -9,7 +9,7 @@ Sign-in is DigiKey's 2-legged OAuth (client credentials): no browser login, fine
 
 Use:
     python3 tools/digikey.py part MPN [MPN ...]      status, stock, price per part
-    python3 tools/digikey.py order                    check every line of docs/digikey_order.csv
+    python3 tools/digikey.py order [csv]              check every line of docs/digikey_order.csv, with a total
     python3 tools/digikey.py subs MPN                 DigiKey's substitutes, in-stock first
     python3 tools/digikey.py search "keywords" [N]    keyword search, in-stock DigiKey parts only
 """
@@ -111,9 +111,10 @@ def summary(p):
         "dk": v.get("DigiKeyProductNumber", ""),
         "pack": (v.get("PackageType") or {}).get("Name", ""),
         "price1": pricing[0]["UnitPrice"] if pricing else None,
+        "breaks": [(b["BreakQuantity"], b["UnitPrice"]) for b in pricing],
         "moq": v.get("MinimumOrderQuantity"),
         "lead": p.get("ManufacturerLeadWeeks", ""),
-        "desc": (p.get("Description") or {}).get("ProductDescription", ""),
+        "desc": d.get("ProductDescription", "") if isinstance(d := p.get("Description") or {}, dict) else d,
         "obsolete": p.get("Discontinued") or p.get("EndOfLife") or False,
     }
 
@@ -144,8 +145,8 @@ def main(argv):
         for p in search(args[0], int(args[1]) if len(args) > 1 else 10):
             print(fmt(summary(p)))
     elif cmd == "order":
-        rows = list(csv.DictReader(open(ROOT / "docs/digikey_order.csv")))
-        bad = 0
+        rows = list(csv.DictReader(open(args[0] if args else ROOT / "docs/digikey_order.csv")))
+        bad, total = 0, 0.0
         for r in rows:
             mpn, qty = r["Manufacturer Part Number"], int(r["Quantity"])
             try:
@@ -154,8 +155,10 @@ def main(argv):
                 print(f"!! {mpn:22s} lookup failed: {e}"); bad += 1; continue
             flag = "  " if _ok(s) and s["stock"] >= qty else "!!"
             bad += flag == "!!"
-            print(f"{flag} q{qty:<2} {fmt(s)}")
-        print(f"{len(rows)} lines, {bad} need attention")
+            unit = next((u for q, u in reversed(s["breaks"]) if q <= qty), s["price1"] or 0)
+            total += unit * qty
+            print(f"{flag} q{qty:<2} ${unit * qty:7.2f} {fmt(s)}")
+        print(f"{len(rows)} lines, {bad} need attention, ${total:.2f} at cut-tape price breaks before tax and shipping")
     else:
         raise SystemExit(f"unknown command {cmd}")
 

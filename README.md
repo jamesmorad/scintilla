@@ -84,7 +84,7 @@ violation, unconnected item or schematic parity issue. Set `KICAD_CLI` and `KICA
 `/Applications`.
 
 Fabrication files for each board are in `hardware/<board>/fab/` (Gerber X2 and Excellon drill), made for a standard
-two-layer 1.6 mm process with 6/6 mil rules. The combined parts list for one set of boards and the dark box is
+two-layer 1.6 mm process with 6/6 mil rules. The combined parts list (two modules, three breakout and LED boards, spares and the dark box) is
 [docs/digikey_order.csv](docs/digikey_order.csv).
 
 ### Vendor files
