@@ -10,6 +10,8 @@ MicroFJ-60035-TSV  onsemi case outline 570CP side view: 0.37 + 0.09 mm body (0.4
                    Glass on top (0.37), chip below (0.09), "+" fiducial on the bump side beside F6, no top mark.
 SHT40 (DFN-4)      1.5 x 1.5 mm. Distributor listings give 0.50 or 0.55 mm for SHT40-AD1B; 0.55 used (conservative).
                    Sensor opening drawn as a shallow dimple on top.
+GCT RFPC-SMA28-F   vertical SMA jack, GCT drawing rev 1.0: 7.0 mm square flange 2.0 thick, mating face 7.80 above
+                   the board, 1/4-36 body (drawn as a plain Ø6.35 cylinder), legs and centre pin 5.70 below.
 """
 from pathlib import Path
 import cadquery as cq
@@ -47,7 +49,24 @@ def sht40():
     a.save(str(OUT / "SHT40_DFN-4_1.5x1.5.step"), "STEP")
 
 
+def gct_sma():
+    face, tail = 7.80, 13.50 - 7.80
+    body = (cq.Workplane("XY").rect(7.0, 7.0).extrude(2.0).edges("|Z").fillet(0.2)
+            .faces(">Z").workplane().circle(6.35 / 2).extrude(face - 2.0)
+            .faces(">Z").workplane().hole(4.1, 2.0))
+    ptfe = cq.Workplane("XY").workplane(offset=face - 2.0).circle(4.1 / 2).circle(0.6).extrude(1.95)
+    legs = (cq.Workplane("XY").workplane(offset=-tail)
+            .pushPoints([(sx * 2.54, sy * 2.54) for sx in (-1, 1) for sy in (-1, 1)]).rect(1.02, 1.02).extrude(tail))
+    pin = cq.Workplane("XY").workplane(offset=-tail).circle(1.27 / 2).extrude(tail + face - 0.05)
+    a = cq.Assembly(name="RFPC-SMA28-F")
+    a.add(body.union(legs), name="body", color=cq.Color(0.85, 0.70, 0.35))
+    a.add(ptfe, name="insulator", color=cq.Color(0.95, 0.95, 0.92))
+    a.add(pin, name="pin", color=cq.Color(0.85, 0.70, 0.35))
+    a.save(str(OUT / "SMA_GCT_RFPC-SMA28-F.step"), "STEP")
+
+
 sipm()
 sht40()
+gct_sma()
 for p in sorted(OUT.glob("*.step")):
     print(p, p.stat().st_size, "bytes")

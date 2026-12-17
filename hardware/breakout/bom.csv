@@ -3,7 +3,7 @@
 "C2","10u 10V","Murata Electronics","GRM21BR61E106KA73L","CAP CER 10UF 25V X5R 0805","Capacitor_SMD:C_0805_2012Metric","1",""
 "C3","100n","Samsung Electro-Mechanics","CL21B104KBCNNNC","CAP CER 0.1UF 50V X7R 0805","Capacitor_SMD:C_0805_2012Metric","1",""
 "D1","1N4148W","Vishay General Semiconductor - Diodes Division","1N4148W-E3-08","DIODE 100V 150MA SOD123","Diode_SMD:D_SOD-123","1",""
-"J1,J2,J3","BIAS in,FAST,STD","Amphenol RF","132134","CONN SMA JACK STR 50OHM PCB TH","rf:SMA_Amphenol_132134_Vertical","3",""
+"J1,J2,J3","BIAS in,FAST,STD","GCT","RFPC-SMA28-F","CONN SMA JACK STR 50OHM PCB TH","rf:SMA_GCT_RFPC-SMA28-F_Vertical","3",""
 "J4","Qwiic","JST Sales America Inc.","BM04B-SRSS-TB","CONN HEADER 4POS 1MM VERT SMD (QWIIC)","Connector_JST:JST_SH_BM04B-SRSS-TB_1x04-1MP_P1.00mm_Vertical","1",""
 "JA?","J_A socket","Samtec Inc.","TFM-104-01-L-D","CONN HEADER SHROUDED 8POS 1.27MM 2ROW TH GOLD","conn:Samtec_TFM-104-01-L-D","1",""
 "JD?","J_D socket","Samtec Inc.","TFM-103-01-L-D","CONN HEADER SHROUDED 6POS 1.27MM 2ROW TH GOLD","conn:Samtec_TFM-103-01-L-D","1",""

@@ -45,6 +45,16 @@ removes about 10 % of the charge per pulse without changing the pulse shape.
 
 **Current sense.** R3 on the module, the reference for SiPM current, is a Susumu RG2012P 0.1 %, 25 ppm/K.
 
+**Breakout SMA jacks.** GCT RFPC-SMA28-F, a vertical through-hole SMA jack (50 Ω, 6 GHz). Its hole pattern is
+the common one for vertical SMA jacks (four Ø1.70 legs on a 5.08 mm square, Ø1.50 centre), and it replaced the
+Amphenol 132134 on cost ($1.89 against $7.30). The mating face is 7.80 mm above the board (the Amphenol's is 9.53) and
+the legs are longer; they stand about 4.1 mm above the top face, under the module (5.97 mm). The drawing's title block
+says "RP SMA" while its heading and DigiKey's listing say standard SMA (female socket): check that a standard SMA plug
+mates before soldering.
+
+**SMA cables.** TE Linx CSE-SGAM-152-SGAM (RG-316, straight plug to straight plug, 6 in) for BIAS, STD and FAST, in
+place of the Amphenol 135101-01-06.00 at the same length and cable.
+
 **Not-fitted parts** (breakout terminations R1 and R2, LED board CPK and D2) still have real part numbers so they can
 be added later. C0G spares of 22, 47 and 100 pF are on the order for tuning CPK.
 

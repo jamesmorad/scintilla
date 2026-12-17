@@ -22,7 +22,7 @@ write_project(D, "breakout",
                "MountingHole", "mech", "rf"])
 s = Schematic("breakout", "Bench breakout carrier v1")
 R0805, C0805 = "Resistor_SMD:R_0805_2012Metric", "Capacitor_SMD:C_0805_2012Metric"
-SMA = "rf:SMA_Amphenol_132134_Vertical"   # through-hole vertical jack, mounted on the back
+SMA = "rf:SMA_GCT_RFPC-SMA28-F_Vertical"   # through-hole vertical jack, mounted on the back
 
 # ---- module sockets
 s.add("JA", "Connector_Generic", "Conn_02x04_Odd_Even", "J_A socket", "conn:Samtec_TFM-104-01-L-D",

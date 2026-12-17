@@ -17,7 +17,7 @@ Quantity,Manufacturer Part Number,Manufacturer,Description,Customer Reference
 10,GRM21BR61E106KA73L,Murata Electronics,CAP CER 10UF 25V X5R 0805,breakout: C2
 10,CL21B104KBCNNNC,Samsung Electro-Mechanics,CAP CER 0.1UF 50V X7R 0805,breakout: C3
 5,1N4148W-E3-08,Vishay General Semiconductor - Diodes Division,DIODE 100V 150MA SOD123,breakout: D1
-9,132134,Amphenol RF,CONN SMA JACK STR 50OHM PCB TH,"breakout: J1,J2,J3"
+9,RFPC-SMA28-F,GCT,CONN SMA JACK STR 50OHM PCB TH,"breakout: J1,J2,J3"
 5,BM04B-SRSS-TB,JST Sales America Inc.,CONN HEADER 4POS 1MM VERT SMD (QWIIC),breakout: J4
 3,TFM-104-01-L-D,Samtec Inc.,CONN HEADER SHROUDED 8POS 1.27MM 2ROW TH GOLD,breakout: JA
 3,TFM-103-01-L-D,Samtec Inc.,CONN HEADER SHROUDED 6POS 1.27MM 2ROW TH GOLD,breakout: JD
@@ -37,6 +37,6 @@ Quantity,Manufacturer Part Number,Manufacturer,Description,Customer Reference
 1,1550Z124,Hammond Manufacturing,BOX AL 222.5X146.5X55MM GASKETED (dark box),not on a board
 4,31-220N-RFX,Amphenol RF,"ADAPT BNC JACK-JACK BULKHEAD 50 OHM (LED, BIAS, STD, FAST feedthroughs)",not on a board
 4,ADP-SMAF-BNCM,RF Solutions,ADAPT BNC PLUG TO SMA JACK (inside face of each bulkhead),not on a board
-3,135101-01-06.00,Amphenol RF,"COAX CBL SMA PLUG-PLUG RG316 6IN (wall adapter to breakout: BIAS, STD, FAST)",not on a board
+3,CSE-SGAM-152-SGAM,TE Connectivity Linx,"COAX CBL SMA PLUG-PLUG RG316 6IN (wall adapter to breakout: BIAS, STD, FAST)",not on a board
 1,135103-01-M0.25,Amphenol RF,COAX CBL SMA PLUG TO R/A PLUG RG316 250MM (wall adapter to LED board),not on a board
 4,970060244,Würth Elektronik,STANDOFF HEX M2 F-F BRASS 6MM (module to breakout through H5/H6; crystal collar screws in),not on a board

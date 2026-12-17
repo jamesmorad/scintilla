@@ -621,15 +621,15 @@
 		(comp
 			(ref "J1")
 			(value "STD")
-			(footprint "rf:SMA_Amphenol_132134_Vertical")
+			(footprint "rf:SMA_GCT_RFPC-SMA28-F_Vertical")
 			(description "CONN SMA JACK STR 50OHM PCB TH")
 			(fields
 				(field
-					(name "Manufacturer") "Amphenol RF")
+					(name "Manufacturer") "GCT")
 				(field
-					(name "MPN") "132134")
+					(name "MPN") "RFPC-SMA28-F")
 				(field
-					(name "Footprint") "rf:SMA_Amphenol_132134_Vertical")
+					(name "Footprint") "rf:SMA_GCT_RFPC-SMA28-F_Vertical")
 				(field
 					(name "Datasheet")
 				)
@@ -643,11 +643,11 @@
 			)
 			(property
 				(name "Manufacturer")
-				(value "Amphenol RF")
+				(value "GCT")
 			)
 			(property
 				(name "MPN")
-				(value "132134")
+				(value "RFPC-SMA28-F")
 			)
 			(property
 				(name "Sheetname")
@@ -687,15 +687,15 @@
 		(comp
 			(ref "J2")
 			(value "FAST")
-			(footprint "rf:SMA_Amphenol_132134_Vertical")
+			(footprint "rf:SMA_GCT_RFPC-SMA28-F_Vertical")
 			(description "CONN SMA JACK STR 50OHM PCB TH")
 			(fields
 				(field
-					(name "Manufacturer") "Amphenol RF")
+					(name "Manufacturer") "GCT")
 				(field
-					(name "MPN") "132134")
+					(name "MPN") "RFPC-SMA28-F")
 				(field
-					(name "Footprint") "rf:SMA_Amphenol_132134_Vertical")
+					(name "Footprint") "rf:SMA_GCT_RFPC-SMA28-F_Vertical")
 				(field
 					(name "Datasheet")
 				)
@@ -709,11 +709,11 @@
 			)
 			(property
 				(name "Manufacturer")
-				(value "Amphenol RF")
+				(value "GCT")
 			)
 			(property
 				(name "MPN")
-				(value "132134")
+				(value "RFPC-SMA28-F")
 			)
 			(property
 				(name "Sheetname")
@@ -753,15 +753,15 @@
 		(comp
 			(ref "J3")
 			(value "BIAS in")
-			(footprint "rf:SMA_Amphenol_132134_Vertical")
+			(footprint "rf:SMA_GCT_RFPC-SMA28-F_Vertical")
 			(description "CONN SMA JACK STR 50OHM PCB TH")
 			(fields
 				(field
-					(name "Manufacturer") "Amphenol RF")
+					(name "Manufacturer") "GCT")
 				(field
-					(name "MPN") "132134")
+					(name "MPN") "RFPC-SMA28-F")
 				(field
-					(name "Footprint") "rf:SMA_Amphenol_132134_Vertical")
+					(name "Footprint") "rf:SMA_GCT_RFPC-SMA28-F_Vertical")
 				(field
 					(name "Datasheet")
 				)
@@ -775,11 +775,11 @@
 			)
 			(property
 				(name "Manufacturer")
-				(value "Amphenol RF")
+				(value "GCT")
 			)
 			(property
 				(name "MPN")
-				(value "132134")
+				(value "RFPC-SMA28-F")
 			)
 			(property
 				(name "Sheetname")

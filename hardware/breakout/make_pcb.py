@@ -9,9 +9,9 @@ so nothing needs clearance around the perimeter and the board can be the end of 
   top      J_A / J_D sockets, placed from the module's pin coordinates and checked pin by pin.
            R3/R4 I2C pull-ups and C2/C3 3V3 bypass, inside the module outline (all <= 1.3 mm tall) and
            clear of the TFM shrouds (5.59 mm tall, the module SFMC sockets plug into them; mated height 5.97 mm).
-  back     J2 FAST and J1 STD vertical SMA (Amphenol 132134), ~19 mm apart so each 8 mm coupling nut can be turned
+  back     J2 FAST and J1 STD vertical SMA (GCT RFPC-SMA28-F), ~19 mm apart so each 8 mm coupling nut can be turned
            by hand or wrench. DNP 49.9R loads R1/R2 at the jacks.
-           J3 BIAS vertical SMA (same Amphenol 132134) in a 5 mm strip added on the right (board 36 -> 41 mm wide:
+           J3 BIAS vertical SMA (same GCT RFPC-SMA28-F) in a 5 mm strip added on the right (board 36 -> 41 mm wide:
            nowhere on 36 x 36 kept 15 mm from both signal jacks clear of the standoffs and module holes).
            D1 reverse clamp above it, C1 bypass below it, both on the centre pin.
            J4 Qwiic, vertical BM04B: the plug goes straight in from behind.

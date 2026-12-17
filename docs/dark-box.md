@@ -75,9 +75,9 @@ The wall is 3.0 mm nominal. Cast walls have draft, so measure at the drill heigh
 **Outside:** ordinary BNC male–male cables to the supply, scope and pulse generator; the M8 cable to the I²C host.
 
 **Inside**, per coax channel: an RF Solutions ADP-SMAF-BNCM adapter (BNC plug to SMA jack) locks onto the bulkhead's
-inside face, then a stock Amphenol RG-316 SMA cable runs to the board.
-- BIAS, STD, FAST: 135101-01-06.00, straight plugs, 6 in.
-- LED: 135103-01-M0.25, straight plug to right-angle plug, 250 mm. The right-angle end goes on the LED board, so the
+inside face, then a stock RG-316 SMA cable runs to the board.
+- BIAS, STD, FAST: TE Linx CSE-SGAM-152-SGAM, straight plugs, 6 in.
+- LED: Amphenol 135103-01-M0.25, straight plug to right-angle plug, 250 mm. The right-angle end goes on the LED board, so the
   cable leaves along the rail and the carriage can slide.
 - I²C: a Qwiic cable (Adafruit 5384) cut to fit, about 150 mm from the JST plug, soldered to the M8's cups.
 
@@ -108,8 +108,8 @@ y = 69.25 (box centre line), z = 25.05.
 |---|---|---|
 | 0 → 14 | Bulkhead, **flange inside, nut outside** (deep socket from outside; 20 mm OD socket clears at 22 mm pitch) | 31-220N-RFX drawing |
 | 14 → 43.5 | BNC→SMA adapter, counted with no mating overlap (worst case) | ADP-SMAF-BNCM drawing (29.5 mm, Ø15) |
-| 43.5 → ~90 | SMA cable plugs, cable slack, and the tie anchors at x 62 | |
-| 90.4 → 100 | Breakout back-side SMA jacks and Qwiic | breakout.step |
+| 43.5 → ~92 | SMA cable plugs, cable slack, and the tie anchors at x 62 | |
+| 92.1 → 100 | Breakout back-side SMA jacks and Qwiic | breakout.step |
 | 100 → 109.7 | Breakout, 6 mm standoffs and sockets, module; bare SiPM face at 109.7 | module/breakout STEP |
 | 109.7 → 119.7 | CsI cube (disc and salt set-ups); collar top at 121.5 | |
 | 128 → 198 | Rail. LED calibration: pinhole slider and LED carriage, LED tip from ~124 to ~176, i.e. 14 to 66 mm from the bare SiPM. Standard disc source: source carriage, source face 10 to 60 mm from the crystal face. KCl salt source: the salt tub, x 124 to 207 | |

@@ -135,12 +135,12 @@ def gullwing(pkg, pads, pin1):
 
 # ------------------------------------------------------------------ connectors on the boards
 def sma_vertical(t_pcb, legs):
-    """Amphenol RF 132134 PCB jack (drawing SMA6251A1-147-3GT5GP-50 rev E). u, v in the plane, w out of the
-    mounting face. 7.0 mm square flange about 2 mm thick; 9.53 from the board to the mating face; 1/4-36 UNS-2A
-    thread over the front 4.8 mm; four 1.02 mm square legs on a 5.08 mm square and a Ø1.27 centre pin,
-    13.47 overall."""
-    flange, face = 2.0, 9.53
-    tail = 13.47 - face
+    """GCT RFPC-SMA28-F PCB jack (GCT drawing rev 1.0). u, v in the plane, w out of the mounting face. 7.0 mm
+    square flange 2 mm thick; 7.80 from the board to the mating face; 1/4-36 UNS-2A thread over the front 4.8 mm
+    (thread length not dimensioned, assumed); four legs (taken as 1.02 mm square) on a 5.08 mm square and a Ø1.27
+    centre pin, 13.50 overall."""
+    flange, face = 2.0, 7.80
+    tail = 13.50 - face
     parts = [(box(-3.5, 3.5, -3.5, 3.5, 0, flange), "gold")]
     prof = [(flange, 2.5), (face - 4.8, 2.5), (face - 4.8, 2.9)] + thread(face - 4.6, face - 0.35, 6.35, 0.706) \
         + [(face - 0.35, 3.0), (face, 2.8)]

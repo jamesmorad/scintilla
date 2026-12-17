@@ -23,7 +23,7 @@ MOD_H = [(23.55, 2.55), (2.65, 23.45)]          # module M2 holes = breakout H5/
 BRK_W, BRK_H = 41.1, 36.1
 BRK_HOLES = [(2.65, 2.65), (38.45, 2.65), (2.65, 33.45), (38.45, 33.45)]   # M3
 BRK_SMA = [(14.55, 28.05), (10.55, 8.55), (36.25, 18.05)]   # J1 STD, J2 FAST, J3 BIAS jack axes (breakout.kicad_pcb)
-SMA_BODY = 9.6          # jack face to the breakout's back face (132134, from breakout.step)
+SMA_BODY = 7.8          # jack face to the breakout's back face (GCT RFPC-SMA28-F drawing)
 PLUG_NUT = 9.2          # SMA plug coupling nut across corners (5/16 in hex), plus margin
 LED_AXIS_L = (13.375, 6.05)                     # LED centre, LED-board coordinates
 LED_HOLES = [(3.05, 14.35), (13.55, 14.35)]     # M2

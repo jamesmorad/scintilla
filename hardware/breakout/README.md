@@ -27,7 +27,7 @@ I²C come out on connectors on the back. It is the first carrier built to
 
 | Ref | Part | Signal | Notes |
 |---|---|---|---|
-| J1 | SMA, vertical (Amphenol 132134) | STD | R1, 49.9 Ω to ground, is not fitted: terminate at the oscilloscope with a 50 Ω feed-through. |
+| J1 | SMA, vertical (GCT RFPC-SMA28-F) | STD | R1, 49.9 Ω to ground, is not fitted: terminate at the oscilloscope with a 50 Ω feed-through. |
 | J2 | SMA, vertical | FAST | R2 not fitted, as for J1. The output jacks are 20 mm apart; the script requires at least 15 mm for wrench room. |
 | J3 | SMA, vertical | BIAS in | In a strip on the right, 25 mm or more from the other jacks. D1 (1N4148W) clamps a reversed supply; C1 is 100 nF, 100 V. |
 | J4 | JST SH, vertical (Qwiic) | I²C and 3V3 | R3 and R4 are 4.7 kΩ pull-ups on the top side; remove them if the host already has pull-ups. C2 and C3 decouple 3V3. |

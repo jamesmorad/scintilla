@@ -1,10 +1,10 @@
-(footprint "SMA_Amphenol_132134_Vertical"
+(footprint "SMA_GCT_RFPC-SMA28-F_Vertical"
 	(version 20260206)
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Copy of KiCad Connector_Coaxial:SMA_Amphenol_132134_Vertical. KiCad ships no 3D model for the base 132134; the 3D model here is the 132134-11 (extended-legs variant, identical pads and body) for rendering only. Order the base 132134 (shorter legs). https://www.amphenolrf.com/library/download/link/link_id/593003/parent/132134/")
-	(tags "SMA THT Female Jack Vertical ExtendedLegs")
+	(descr "Vertical through-hole SMA jack, GCT RFPC-SMA28-F (GCT drawing rev 1.0: 4 x 1.70 mm legs on a 5.08 mm square, 1.50 mm centre). Pads from KiCad Connector_Coaxial:SMA_Amphenol_132134_Vertical, which has the same pattern. 3D model: envelope from tools/make_models.py.")
+	(tags "SMA THT Female Jack Vertical")
 	(property "Reference" "REF**"
 		(at 0 -4.75 0)
 		(layer "F.SilkS")
@@ -16,7 +16,7 @@
 			)
 		)
 	)
-	(property "Value" "SMA_Amphenol_132134_Vertical"
+	(property "Value" "SMA_GCT_RFPC-SMA28-F_Vertical"
 		(at 0 5 0)
 		(layer "F.Fab")
 		(uuid "651ff402-98b0-40d3-80b4-c15f6b8045d0")
@@ -238,7 +238,7 @@
 		(uuid "008ba4f3-1265-43b4-84e8-91f247d1c275")
 	)
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Connector_Coaxial.3dshapes/SMA_Amphenol_132134-11_Vertical.step"
+	(model "${KIPRJMOD}/../lib/3d/SMA_GCT_RFPC-SMA28-F.step"
 		(offset
 			(xyz 0 0 0)
 		)

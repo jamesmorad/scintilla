@@ -241,7 +241,7 @@ def place(fp, lo, hi, t_pcb):
         M, loc, _ = frame(o, a)
         pin1 = next(p for p in pads if p["num"] == "1")
         parts = P.gullwing(name, [loc(p) for p in pads], loc(pin1))
-    elif name.startswith("SMA_Amphenol") and "Vertical" in name:
+    elif name.startswith("SMA_GCT") and "Vertical" in name:
         o = xy(next(p for p in pads if p["num"] == "1"))
         M, loc, _ = frame(o, (1, 0))
         parts = P.sma_vertical(t_pcb, [loc(p) for p in pads if p["num"] == "2"])
