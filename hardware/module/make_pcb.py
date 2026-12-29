@@ -16,7 +16,7 @@ Floor plan
 import json
 import sys; sys.path.insert(0, "tools")
 import pcbnew
-from pcb import Board, mm
+from pcb import Board, mm, write_rules
 
 W = H = 26.0
 CX = CY = 13.0
@@ -24,7 +24,7 @@ KO = 6.0  # crystal keep-out half-width (crystal 10 mm + wrap + margin)
 b = Board("hardware/module/module.net")
 b.outline(W, H)
 B = pcbnew.B_Cu
-SIG, THIN, PWR = 0.2, 0.152, 0.3
+SIG, THIN, PWR = 0.2, 0.16, 0.3
 
 DIRS = {"R": (1, 0), "L": (-1, 0), "U": (0, -1), "D": (0, 1)}
 
@@ -214,12 +214,5 @@ for ref in b.fp:
     b.label(ref, visible=False)
 b.save("hardware/module/module.kicad_pcb")
 
-# ---------------------------------------------------------------- OSH Park 2-layer rules into the project file
-pro = "hardware/module/module.kicad_pro"
-d = json.load(open(pro))
-d.setdefault("board", {}).setdefault("design_settings", {})["rules"] = {
-    "min_clearance": 0.152, "min_track_width": 0.152, "min_via_diameter": 0.5, "min_through_hole_diameter": 0.254,
-    "min_via_annular_width": 0.1, "min_copper_edge_clearance": 0.3, "min_hole_clearance": 0.25,
-    "min_hole_to_hole": 0.25, "min_silk_clearance": 0.0, "min_text_height": 0.8, "min_text_thickness": 0.12}
-json.dump(d, open(pro, "w"), indent=2)
+write_rules("hardware/module/module.kicad_pro")
 print("saved")

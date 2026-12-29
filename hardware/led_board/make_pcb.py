@@ -3,7 +3,7 @@ the board's top-left corner. SMA on the left edge, 50 ohm termination at the con
 R_S, then the LED near the right edge with the pinhole axis through its centre."""
 import sys; sys.path.insert(0, "tools")
 import pcbnew
-from pcb import Board
+from pcb import Board, write_rules
 
 W, H, YS = 16.5, 17.0, 6.0  # board size, signal-line y
 b = Board("hardware/led_board/led_board.net")
@@ -51,5 +51,6 @@ b.label("H2", visible=False)
 b.zone("GND", pcbnew.F_Cu)
 b.zone("GND", pcbnew.B_Cu)
 b.save("hardware/led_board/led_board.kicad_pcb")
+write_rules("hardware/led_board/led_board.kicad_pro")
 for r in ("J1", "RT1", "RT2", "RS", "CPK", "D1", "D2"):
     print(r, b.pad(r, 1), b.pad(r, 2))

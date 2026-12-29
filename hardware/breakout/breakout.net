@@ -187,72 +187,6 @@
 			)
 		)
 		(comp
-			(ref "C3")
-			(value "100n")
-			(footprint "Capacitor_SMD:C_0805_2012Metric")
-			(description "CAP CER 0.1UF 50V X7R 0805")
-			(fields
-				(field
-					(name "Manufacturer") "Samsung Electro-Mechanics")
-				(field
-					(name "MPN") "CL21B104KBCNNNC")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "CAP CER 0.1UF 50V X7R 0805")
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Manufacturer")
-				(value "Samsung Electro-Mechanics")
-			)
-			(property
-				(name "MPN")
-				(value "CL21B104KBCNNNC")
-			)
-			(property
-				(name "Sheetname")
-				(value "breakout")
-			)
-			(property
-				(name "Sheetfile")
-				(value "breakout.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "89854a4a-3555-473f-a8fe-40d174a94f7e")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "D1")
 			(value "1N4148W")
 			(footprint "Diode_SMD:D_SOD-123")
@@ -1320,6 +1254,72 @@
 				)
 			)
 		)
+		(comp
+			(ref "R5")
+			(value "1k")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(description "RES 1K 1% 1/2W 0805")
+			(fields
+				(field
+					(name "Manufacturer") "Panasonic Electronic Components")
+				(field
+					(name "MPN") "ERJ-P06F1001V")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "RES 1K 1% 1/2W 0805")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Panasonic Electronic Components")
+			)
+			(property
+				(name "MPN")
+				(value "ERJ-P06F1001V")
+			)
+			(property
+				(name "Sheetname")
+				(value "breakout")
+			)
+			(property
+				(name "Sheetfile")
+				(value "breakout.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "89854a4a-3555-473f-a8fe-40d174a94f7e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
 	)
 	(groups)
 	(variants)
@@ -1689,11 +1689,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C3")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
 				(ref "J4")
 				(pin "2")
 				(pinfunction "Pin_2_2")
@@ -1712,6 +1707,11 @@
 			)
 			(node
 				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -1777,11 +1777,6 @@
 			)
 			(node
 				(ref "C2")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C3")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -1870,6 +1865,11 @@
 			)
 			(node
 				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
 				(pin "2")
 				(pintype "passive")
 			)

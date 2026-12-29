@@ -84,18 +84,20 @@ violation, unconnected item or schematic parity issue. Set `KICAD_CLI` and `KICA
 `/Applications`.
 
 Fabrication files for each board are in `hardware/<board>/fab/` (Gerber X2 and Excellon drill), made for a standard
-two-layer 1.6 mm process with 6/6 mil rules. The combined parts list (two modules, three breakout and LED boards, spares and the dark box) is
-[docs/digikey_order.csv](docs/digikey_order.csv).
+two-layer 1.6 mm process with 6/6 mil rules. `make oshpark` zips them for upload. The combined parts list (two modules,
+three breakout and LED boards, spares and the dark box) is [docs/digikey_order.csv](docs/digikey_order.csv), and
+[docs/ordering.md](docs/ordering.md) lists everything else to buy.
 
 ### Vendor files
 
-Datasheets and manufacturers' 3D models are not redistributed here. Two scripts use them when they are present
-locally and work without them:
+Datasheets and manufacturers' 3D models are not redistributed here. Two scripts use them:
 
 - `tools/make_samtec.py` measures Samtec's STEP models to generate the board-to-board connector footprints. The
   generated footprints are in the repository.
-- `mechanical/dark_box/make_parts.py` checks the printed parts against Hammond's model of the enclosure if it is saved
-  to `reference/vendor-cad/hammond-1550Z124.stp`, and against the published inside dimensions otherwise.
+- `make mechanical` checks the printed parts against Hammond's model of the enclosure
+  (`reference/vendor-cad/hammond-1550Z124.stp`) and Samtec's connector models (`reference/3d/`), and stops if any are
+  missing. `make mechanical PARTIAL=1` runs without them, using the box's published inside dimensions; its fit checks
+  are then incomplete.
 
 ## Licence
 

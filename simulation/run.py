@@ -1,5 +1,5 @@
 """Circuit simulation studies. `uv run python simulation/run.py [study ...]` -> simulation/out/*.png + simulation/out/results.json.
-Studies: calib, evb, interconnect, gamma, bias, led. Default: all."""
+Studies: calib, evb, interconnect, gamma, bias, fault, fault_cable, led. Default: all."""
 import json
 import sys
 from pathlib import Path
@@ -137,16 +137,22 @@ def interconnect():
 
 
 # ------------------------------------------------------------------------------------------------ gamma
+def csi_norm():
+    """Integral of the pulse shape with its rise factor, so that npe is the number of photoelectrons in the pulse."""
+    c = m.CSI
+    return c["f1"] * c["tau1"] / (c["tau1"] + c["rise"]) + (1 - c["f1"]) * c["tau2"] / (c["tau2"] + c["rise"])
+
+
 def csi_rate(npe, t0=1e-6):
     c = m.CSI
     a1, a2 = c["f1"] / c["tau1"], (1 - c["f1"]) / c["tau2"]
-    return (f"{npe}*({a1}*exp(-(time-{t0})/{c['tau1']})+{a2}*exp(-(time-{t0})/{c['tau2']}))"
+    return (f"{npe / csi_norm()}*({a1}*exp(-(time-{t0})/{c['tau1']})+{a2}*exp(-(time-{t0})/{c['tau2']}))"
             f"*(1-exp(-(time-{t0})/{c['rise']}))*u(time-{t0})")
 
 
 def csi_rate_np(t, npe, t0=1e-6):
     c = m.CSI; x = np.clip(t - t0, 0, None)
-    return npe * (c["f1"] / c["tau1"] * np.exp(-x / c["tau1"]) + (1 - c["f1"]) / c["tau2"] * np.exp(-x / c["tau2"])) \
+    return npe / csi_norm() * (c["f1"] / c["tau1"] * np.exp(-x / c["tau1"]) + (1 - c["f1"]) / c["tau2"] * np.exp(-x / c["tau2"])) \
         * (1 - np.exp(-x / c["rise"])) * (t > t0)
 
 
@@ -236,6 +242,45 @@ def bias():
     print(json.dumps(r, indent=1))
 
 
+# ------------------------------------------------------------------------------------------------ fault
+def fault():
+    """The SiPM shorts at 30 V. C2 dumps through the anode and C4 into the 50 ohm loads; no supply limit stops this."""
+    r = {}
+    for rs in (0.1, 1, 10):
+        net = ("VB BIAS 0 DC 30\n" + m.sipm_netlist(fired=0) + m.module_and_breakout(lumped=True, scope_bw=False) +
+               f"VT trg 0 PULSE(0 1 1u 10n 10n 1 2)\nBSH K A I = V(K,A)*V(trg)/{rs}\n")
+        d = m.run(net, "tran 1n 200u 0 0.5n", ["v(STD_SCOPE)", "v(FAST_SCOPE)", "v(VSENSE)"], f"fault {rs}")
+        t, s = d["time"], d["v(STD_SCOPE)"]
+        f = baseline(t, d["v(FAST_SCOPE)"], 0.9e-6)
+        r[f"short {rs} ohm"] = {"std_peak_V": float(np.abs(s).max()), "std_energy_uJ": float(np.trapezoid(s**2, t) / 50 * 1e6),
+                                "fast_peak_V": float(np.abs(f).max()), "fast_energy_nJ": float(np.trapezoid(f**2, t) / 50 * 1e9)}
+    RES["fault"] = r
+    print(json.dumps(r, indent=1))
+
+
+def fault_cable():
+    """The same short with 1 m of coax to a 1 Mohm, 15 pF scope: STD terminated at the scope or on the breakout (R1)."""
+    r = {}
+    for where in ("scope", "breakout"):
+        nets = m.module_and_breakout(scope_bw=False)
+        for line in ("RSL STD_SMA STD_SCOPE 1m\n", "RSTD STD_SCOPE 0 50\n"):
+            assert line in nets
+            nets = nets.replace(line, "")
+        nets += "TCO STD_SMA 0 STD_SCOPE 0 Z0=50 TD=5n\nCIN STD_SCOPE 0 15p\n"
+        nets += "RIN STD_SCOPE 0 50\n" if where == "scope" else "RIN STD_SCOPE 0 1meg\nRSTD STD_OPEN 0 49.9\n"
+        net = ("VB BIAS 0 DC 30\n" + m.sipm_netlist(fired=0) + nets +
+               "VT trg 0 PULSE(0 1 1u 10n 10n 1 2)\nBSH K A I = V(K,A)*V(trg)/0.1\n")
+        d = m.run(net, "tran 200p 100u 0.99u 200p", ["v(STD_OPEN)", "v(STD_SCOPE)", "v(FAST_SCOPE)"], f"fault, 50R at {where}")
+        t, load, R = d["time"], d["v(STD_SCOPE)" if where == "scope" else "v(STD_OPEN)"], 50 if where == "scope" else 49.9
+        f = d["v(FAST_SCOPE)"]
+        r[f"50 ohm at the {where}"] = {
+            "scope_peak_V": float(np.abs(d["v(STD_SCOPE)"]).max()), "load_peak_W": float((load**2).max() / R),
+            "load_energy_uJ": float(np.trapezoid(load**2, t) / R * 1e6), "fast_peak_V": float(np.abs(f).max()),
+            "fast_energy_nJ": float(np.trapezoid(f**2, t) / 50 * 1e9)}
+    RES["fault_cable"] = r
+    print(json.dumps(r, indent=1))
+
+
 # ------------------------------------------------------------------------------------------------ led
 LED = {  # generic InGaN 3 mm LED; fitted to Vf = 3.2 V at 20 mA (Bivar UV3TZ-405-15 typ), n and Rs assumed
     "n": 3.0, "rs": 5.0, "vf": 3.2, "if": 20e-3, "lead_L": 5e-9, "tau_rad": 5e-9}
@@ -305,7 +350,7 @@ def led():
     for k, vh in enumerate((4.0, 5.0, 6.0, 8.0)):
         i, v, light = go(v_high=vh)
         rr[f"{vh} V"] = metrics(i, light, 10e-9)
-        axs[2].plot(tg * 1e9, light / max(light.max(), 1e-12), color=SERIES[k], lw=1.6, label=f"{vh:.0f} V into 50R")
+        axs[2].plot(tg * 1e9, light / max(light.max(), 1e-12), color=SERIES[k], lw=1.6, label=f"{vh:.0f} V into 50R" + (" (beyond DG822 Pro)" if vh > 5 else ""))
     r["amplitude_sweep (10 ns, Cj 30 pF)"] = rr
     style(axs[0], "time (ns)", "LED junction current (mA)", "peaking cap CPK (5 V, 10 ns pulse)")
     style(axs[1], "time (ns)", "LED junction current (mA)", "unknown LED / Zener capacitance")
@@ -318,7 +363,7 @@ def led():
 
 
 if __name__ == "__main__":
-    todo = sys.argv[1:] or ["calib", "evb", "interconnect", "gamma", "bias", "led"]
+    todo = sys.argv[1:] or ["calib", "evb", "interconnect", "gamma", "bias", "fault", "fault_cable", "led"]
     for st in todo:
         print(f"===== {st}")
         globals()[st]()

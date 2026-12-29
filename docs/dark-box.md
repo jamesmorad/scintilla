@@ -94,11 +94,14 @@ The adapters hang on the wall, not on the boards' SMA jacks.
   pinhole slider come off the rail.
 - **KCl salt source:** crystal and collar as above, with the salt tub in place of the source carriage. Potassium chloride salt
   substitute from the grocery store is about 16.6 Bq/g of K-40; 10.7 % of decays give the 1461 keV gamma. The Geant4
-  simulation ([simulation/geant4](../simulation/geant4/README.md)) puts a full tub (~320 g) at about 100 counts an
+  simulation ([simulation/geant4](../simulation/geant4/README.md)) puts a full tub (~315 g) at about 94 counts an
   hour in the 1461 keV peak, on top of room background. Count for a few hours, and take a background run of the
   same length with the tub out.
 - **Calibration** (single photo-electron): collar and crystal off. LED carriage on the rail, with an optional
   cardstock pinhole slider between the LED and the **bare SiPM**. Use black card or foil: plain card transmits light.
+  The LED gives about 10⁸ times too much light for single photons at full drive. Three things bring it down: a lower
+  pulse voltage, the pinhole, and neutral-density film. The slider's slot is 0.9 mm wide, so stacked film fits in it
+  with the pinhole card.
 
 ## Inside layout
 x is measured from the inside face of the feedthrough wall; y across; z up from the inside floor. The optical axis is
@@ -108,8 +111,8 @@ y = 69.25 (box centre line), z = 25.05.
 |---|---|---|
 | 0 → 14 | Bulkhead, **flange inside, nut outside** (deep socket from outside; 20 mm OD socket clears at 22 mm pitch) | 31-220N-RFX drawing |
 | 14 → 43.5 | BNC→SMA adapter, counted with no mating overlap (worst case) | ADP-SMAF-BNCM drawing (29.5 mm, Ø15) |
-| 43.5 → ~92 | SMA cable plugs, cable slack, and the tie anchors at x 62 | |
-| 92.1 → 100 | Breakout back-side SMA jacks and Qwiic | breakout.step |
+| 43.5 → ~90 | SMA cable plugs, cable slack, and the tie anchors at x 62 | |
+| 90.3 → 100 | Breakout back-side SMA jacks and Qwiic | breakout.step |
 | 100 → 109.7 | Breakout, 6 mm standoffs and sockets, module; bare SiPM face at 109.7 | module/breakout STEP |
 | 109.7 → 119.7 | CsI cube (disc and salt set-ups); collar top at 121.5 | |
 | 128 → 198 | Rail. LED calibration: pinhole slider and LED carriage, LED tip from ~124 to ~176, i.e. 14 to 66 mm from the bare SiPM. Standard disc source: source carriage, source face 10 to 60 mm from the crystal face. KCl salt source: the salt tub, x 124 to 207 | |
@@ -137,7 +140,7 @@ Without it, `make_parts.py` checks against the published inside dimensions only.
 | `feedthrough_plate` | A 0.8 mm plate on the outside of the end wall, under the connector nuts. Its D holes fit the flats on the BNC and M8 threads, so it locates the connectors in their oversized round wall holes and nothing turns. Raised channel names (0.4 mm) for a second colour: add a colour change at 0.8 mm in the slicer. Prints flat, letters up |
 | `drill_template` | Not part of the assembly: a 3 mm plate with 3.3 mm guide holes for drilling the five pilot holes in the end wall (see [Machining the box](#machining-the-box)). Prints flat |
 | `source_carriage` | Standard disc source set-up: holds a 1 in disc source on edge on the optical axis. The lower half of the disc sits in a round pocket, so it centres itself; Ø16 windows front and back keep the beam path open and let you push the disc out. Slides on the rail and clamps with one screw; the scale beside the rail reads the source-to-crystal gap |
-| `salt_tub`, `salt_lid` | KCl salt source set-up, in place of the source carriage. The tub fills the space from the collar to the far wall (about 280 cm³, roughly 280–320 g of salt substitute), straddles the rail and is pushed up against the two collar screw heads, which locate it. The lid has a locating lip and four M3 screws into inserts in the tub's corner posts; a strip of thin foam tape on the rim, or electrical tape round the seam, keeps the salt in. Print both in PETG, tub upright, lid upside down |
+| `salt_tub`, `salt_lid` | KCl salt source set-up, in place of the source carriage. The tub fills the space from the collar to the far wall (about 285 cm³, roughly 285–325 g of salt substitute), straddles the rail and is pushed up against the two collar screw heads, which locate it. The lid has a locating lip and four M3 screws into inserts in the tub's corner posts; a strip of thin foam tape on the rim, or electrical tape round the seam, keeps the salt in. Print both in PETG, tub upright, lid upside down |
 
 ### Hardware
 

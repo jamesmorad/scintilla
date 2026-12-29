@@ -7,7 +7,7 @@ for a light-tight cover. Every connector and test loop is VERTICAL on the BACK: 
 so nothing needs clearance around the perimeter and the board can be the end of a narrow box.
 
   top      J_A / J_D sockets, placed from the module's pin coordinates and checked pin by pin.
-           R3/R4 I2C pull-ups and C2/C3 3V3 bypass, inside the module outline (all <= 1.3 mm tall) and
+           R3/R4 I2C pull-ups and C2 3V3 bypass and R5 3V3 load, inside the module outline (all <= 1.3 mm tall) and
            clear of the TFM shrouds (5.59 mm tall, the module SFMC sockets plug into them; mated height 5.97 mm).
   back     J2 FAST and J1 STD vertical SMA (GCT RFPC-SMA28-F), ~19 mm apart so each 8 mm coupling nut can be turned
            by hand or wrench. DNP 49.9R loads R1/R2 at the jacks.
@@ -22,7 +22,7 @@ import json
 import math
 import sys; sys.path.insert(0, "tools")
 import pcbnew
-from pcb import Board, mm
+from pcb import Board, mm, write_rules
 
 W, H = 41.0, 36.0
 OX, OY = 5.0, 5.0                       # module top-left corner on the carrier
@@ -102,7 +102,7 @@ place_where("J4", QX, QY, lambda: P("J4", 4)[0] < P("J4", 1)[0] - 2.5 and abs(P(
 place2("R4", 23.8, 15.0, "L")                       # pad 1 3V3, pad 2 SCL
 place2("R3", 23.8, 18.0, "L")                       # pad 1 3V3, pad 2 SDA
 place2("C2", 24.0, 23.6, "U")
-place2("C3", 26.5, 23.6, "U")  # below the JD shroud
+place2("R5", 26.5, 23.6, "U")  # below the JD shroud
 q = {n: P("J4", n) for n in (1, 2, 3, 4)}
 print("J3", P("J3", 1), " J4", [q[n] for n in (4, 3, 2, 1)])
 
@@ -130,7 +130,7 @@ T("SCL", jd[5], (jd[5][0], P("R4", 2)[1]), P("R4", 2))
 T("SDA", jd[3], P("R3", 2))
 T("3V3", jd[1], (jd[1][0], 21.0), (x3, 21.0), (x3, P("R4", 1)[1]), P("R4", 1), w=PWR)
 T("3V3", (x3, P("R3", 1)[1]), P("R3", 1), w=PWR)
-for c in ("C2", "C3"):
+for c in ("C2", "R5"):
     T("3V3", P(c, 1), (P(c, 1)[0], 21.0), w=PWR)
 
 # ---------------------------------------------------------------- GND stitching: grid, skipping anything nearby
@@ -195,11 +195,5 @@ for ref in b.fp:
     b.label(ref, visible=False)
 b.save("hardware/breakout/breakout.kicad_pcb")
 
-pro = "hardware/breakout/breakout.kicad_pro"
-d = json.load(open(pro))
-d.setdefault("board", {}).setdefault("design_settings", {})["rules"] = {
-    "min_clearance": 0.152, "min_track_width": 0.152, "min_via_diameter": 0.5, "min_through_hole_diameter": 0.254,
-    "min_via_annular_width": 0.1, "min_copper_edge_clearance": 0.3, "min_hole_clearance": 0.25,
-    "min_hole_to_hole": 0.25, "min_silk_clearance": 0.0, "min_text_height": 0.7, "min_text_thickness": 0.1}
-json.dump(d, open(pro, "w"), indent=2)
+write_rules("hardware/breakout/breakout.kicad_pro")
 print("saved")

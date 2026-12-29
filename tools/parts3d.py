@@ -135,20 +135,19 @@ def gullwing(pkg, pads, pin1):
 
 # ------------------------------------------------------------------ connectors on the boards
 def sma_vertical(t_pcb, legs):
-    """GCT RFPC-SMA28-F PCB jack (GCT drawing rev 1.0). u, v in the plane, w out of the mounting face. 7.0 mm
-    square flange 2 mm thick; 7.80 from the board to the mating face; 1/4-36 UNS-2A thread over the front 4.8 mm
-    (thread length not dimensioned, assumed); four legs (taken as 1.02 mm square) on a 5.08 mm square and a Ø1.27
-    centre pin, 13.50 overall."""
-    flange, face = 2.0, 7.80
-    tail = 13.50 - face
+    """GCT RFPC-SMA28-F PCB jack (GCT drawing rev 1.0). u, v in the plane, w out of the mounting face. 13.50 overall:
+    four 1.0 mm square legs on a 5.08 mm square and a Ø1.27 centre pin, 3.90 long; a 7.0 mm square flange, 1.80 thick;
+    then 7.80 to the mating face, 9.60 above the board. Ø6.50 collar, 1/4-36 UNS-2A thread, Ø5.35 at the front;
+    the lengths of those three are scaled from the drawing."""
+    flange, face, tail = 1.8, 9.6, 3.9
     parts = [(box(-3.5, 3.5, -3.5, 3.5, 0, flange), "gold")]
-    prof = [(flange, 2.5), (face - 4.8, 2.5), (face - 4.8, 2.9)] + thread(face - 4.6, face - 0.35, 6.35, 0.706) \
-        + [(face - 0.35, 3.0), (face, 2.8)]
+    prof = [(flange, 3.25), (3.8, 3.25), (3.8, 2.675), (4.6, 2.675)] + thread(4.7, 8.7, 6.35, 0.706) \
+        + [(8.8, 2.675), (face, 2.675)]
     parts.append((lathe(prof), "gold"))
     parts.append((cyl(face - 0.05, face + 0.01, 4.1), "ptfe"))
     parts.append((cyl(face - 0.04, face + 0.02, 1.0), "gold"))
     for lu, lv in legs:
-        parts.append((box(lu - 0.51, lu + 0.51, lv - 0.51, lv + 0.51, -tail, 0), "gold"))
+        parts.append((box(lu - 0.5, lu + 0.5, lv - 0.5, lv + 0.5, -tail, 0), "gold"))
     parts.append((cyl(-tail, 0, 1.27), "gold"))
     return parts
 

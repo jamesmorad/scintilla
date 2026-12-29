@@ -40,6 +40,8 @@ DOCS = [
      "The cast aluminium enclosure, its feedthrough wall, the two set-ups and the printed parts inside."),
     ("Design", "parts", "Parts", "docs/parts.md",
      "Why each component was chosen, how part numbers are tracked, and what is in stock."),
+    ("Design", "ordering", "Ordering", "docs/ordering.md",
+     "What to buy for the bench set-up: boards, components, materials and equipment."),
     ("Boards", "module", "Detector module", "hardware/module/README.md",
      "The SiPM, its bias filter, current monitor, temperature sensor and calibration EEPROM."),
     ("Boards", "breakout", "Bench breakout", "hardware/breakout/README.md",

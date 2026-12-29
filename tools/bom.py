@@ -40,7 +40,8 @@ for b in BOARDS:
     subprocess.run([KC, "sch", "export", "bom", "--fields", FIELDS, "--labels", LABELS, "--group-by", "MPN,DNP",
                     "--ref-range-delimiter", "", "-o", str(out), f"hardware/{b}/{b}.kicad_sch"],
                    check=True, capture_output=True)
-    rows = list(csv.DictReader(io.StringIO(out.read_text().replace("?", ""))))  # KiCad adds ? to unnumbered refs
+    out.write_text(out.read_text().replace("?", ""))      # KiCad adds ? to references without a number (JA, RS, CPK)
+    rows = list(csv.DictReader(io.StringIO(out.read_text())))
     fitted = [r for r in rows if r["MPN"] and not r["DNP"]]
     for r in fitted:
         k = r["MPN"]
@@ -55,6 +56,10 @@ for e in order.values():
     e["Qty"] = with_spares(next(k for k, v in order.items() if v is e), e["Qty"], e["Footprint"])
 for mfr, mpn, desc, qty in EXTRAS:
     qty = qty * BUILD["led_board"] if mpn in PER_LED_BOARD else qty
+    if mpn in order and order[mpn]["Where"] != ["not on a board"]:   # also fitted on a board: add to that line
+        order[mpn]["Qty"] += qty
+        order[mpn]["Where"].append(desc)
+        continue
     order[mpn] = {"Manufacturer": mfr, "Description": desc, "Qty": qty, "Where": ["not on a board"]}
 
 Path("docs").mkdir(exist_ok=True)

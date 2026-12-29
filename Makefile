@@ -8,12 +8,12 @@ BOARDS := module breakout led_board
 PY     := uv run --quiet python
 
 .DEFAULT_GOAL := help
-.PHONY: help all hardware $(BOARDS) bom order-check simulation geant4 mechanical scene site serve check clean
+.PHONY: help all hardware $(BOARDS) bom order-check simulation geant4 mechanical scene site serve check oshpark clean
 
 help: ## List targets
 	@awk 'BEGIN {FS = ":.*## "} /^[a-z_-]+:.*## / {printf "  \033[1m%-13s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-all: hardware bom simulation mechanical scene site ## Rebuild everything
+all: hardware bom simulation mechanical scene site ## Rebuild everything except the Geant4 runs (make geant4)
 
 hardware: $(BOARDS) ## Build all boards: schematic, ERC, layout, DRC, fab files, renders
 
@@ -30,12 +30,12 @@ simulation: ## Run the SPICE studies (needs ngspice)
 	@$(PY) simulation/run.py
 
 geant4: ## Geant4 gamma simulation: spectra and rates for the salt tub and the Cs-137 disc (needs ~/.geant4_pybind data)
-	@$(PY) simulation/geant4/sim.py salt 20000000
-	@$(PY) simulation/geant4/sim.py disc 4000000
+	@$(PY) simulation/geant4/sim.py salt 80000000
+	@$(PY) simulation/geant4/sim.py disc 8000000
 	@$(PY) simulation/geant4/analyze.py
 
-mechanical: ## Generate the printed dark-box parts and run the fit checks
-	@$(PY) mechanical/dark_box/make_parts.py
+mechanical: ## Printed dark-box parts and fit checks (PARTIAL=1: run without the vendor models, checks incomplete)
+	@$(PY) mechanical/dark_box/make_parts.py $(if $(filter 1,$(PARTIAL)),--partial)
 	@$(PY) mechanical/dark_box/render.py
 	@cd mechanical/dark_box && $(PY) box_model.py && $(PY) drawing.py
 
@@ -50,6 +50,12 @@ serve: site ## Build the website and serve it on http://localhost:8000
 
 check: ## Rebuild every board without renders; fails on any ERC, DRC or parity issue
 	@for b in $(BOARDS); do python3 tools/build_board.py $$b --no-render || exit 1; done
+
+oshpark: check ## Rebuild and check every board, then zip its Gerbers and drill file for OSH Park (into fab-zips/)
+	@rm -rf fab-zips && mkdir fab-zips
+	@for b in $(BOARDS); do (cd hardware/$$b/fab && zip -q -X ../../../fab-zips/$$b.zip $$b-F_Cu.gtl $$b-B_Cu.gbl \
+	    $$b-F_Mask.gts $$b-B_Mask.gbs $$b-F_Silkscreen.gto $$b-B_Silkscreen.gbo $$b-Edge_Cuts.gm1 $$b.drl) || exit 1; \
+	  echo "fab-zips/$$b.zip"; done
 
 clean: ## Remove the website build
 	@rm -rf site/dist

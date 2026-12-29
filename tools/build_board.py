@@ -9,7 +9,8 @@ Steps, all from the repository root:
   4. layout          hardware/<board>/make_pcb.py               (KiCad's bundled Python, for pcbnew)
   5. DRC             kicad-cli pcb drc --schematic-parity     (violations, unconnected items or parity issues fail)
   6. fabrication     Gerbers and Excellon drill into hardware/<board>/fab/
-  7. renders         top, bottom and isometric PNGs (skipped with --no-render)
+  7. STEP            hardware/<board>/<board>.step for the dark-box fit checks (not in git: it embeds vendor models)
+  8. renders         top, bottom and isometric PNGs (skipped with --no-render)
 
 Set KICAD_CLI and KICAD_PYTHON to override the default macOS application paths.
 """
@@ -81,6 +82,19 @@ def normalise(paths):
         p.write_text(text, errors="surrogateescape")
 
 
+def missing_models(pcb, log):
+    """3D models the layout names that are not on disk, plus anything the exporter complains about."""
+    bad = []
+    for path in sorted(set(re.findall(r'\(model "([^"]+)"', pcb.read_text()))):
+        real = re.sub(r"\$\{KICAD\d+_3DMODEL_DIR\}", str(APP / "SharedSupport/3dmodels"), path)
+        real = Path(real.replace("${KIPRJMOD}", str(pcb.parent)))
+        if not (real.exists() or real.with_suffix(".step").exists() or real.with_suffix(".stp").exists()):
+            bad.append(path)
+    bad += [ln.strip() for ln in log.splitlines()
+            if re.search(r"could not add|no model|cannot|file not found", ln, re.I) and "NSCocoaErrorDomain" not in ln]
+    return bad
+
+
 def step(msg):
     print(f"  {msg}", flush=True)
 
@@ -127,6 +141,20 @@ def main():
     run([KC, "pcb", "export", "drill", "--generate-map", "--map-format", "gerberx2", "-o", "fab/", f"{b}.kicad_pcb"], cwd=d)
 
     normalise([d / f"{b}.net", d / f"{b}.svg", d / f"{b}_sch.pdf", *sorted(fab.iterdir())])
+
+    step("STEP model")
+    out = d / f"{b}.step"
+    out.unlink(missing_ok=True)
+    r = subprocess.run([KC, "pcb", "export", "step", "--subst-models", "--force", "-o", out.name, f"{b}.kicad_pcb"],
+                       cwd=d, capture_output=True, text=True)
+    if r.returncode or not out.exists():
+        raise SystemExit(f"STEP export failed:\n{r.stdout}{r.stderr}")
+    # KiCad exits 0 when a component model is missing. Record it, so the dark-box fit checks can refuse the STEP.
+    missing = missing_models(d / f"{b}.kicad_pcb", r.stdout + r.stderr)
+    (d / f"{b}.step.missing").unlink(missing_ok=True)
+    if missing:
+        (d / f"{b}.step.missing").write_text("\n".join(missing) + "\n")
+        print("    STEP INCOMPLETE, no 3D model for: " + "; ".join(missing))
 
     if "--no-render" not in sys.argv:
         render(b, d)

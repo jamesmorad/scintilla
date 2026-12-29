@@ -15,6 +15,7 @@ Two set-ups:
 """
 import json
 import math
+import sys
 from pathlib import Path
 import cadquery as cq
 
@@ -47,6 +48,8 @@ def cyl_z(z0, z1, x, y, d):
 #   x = X + 107.265, y = 69.265 - Z, z = Y + 47
 VENDOR = ROOT / "reference" / "vendor-cad" / "hammond-1550Z124.stp"
 HAM = {}
+PARTIAL = "--partial" in sys.argv        # accept missing vendor models; the result is then not a complete fit check
+PARTIAL_HELP = "The fit cannot be checked completely. To build anyway: make mechanical PARTIAL=1"
 if VENDOR.exists():
     import OCP
     from OCP.gp import gp_Trsf
@@ -386,6 +389,14 @@ module = place_board(ROOT / "hardware/module/module.step", *BOARD_TF["module"])
 ledb = place_board(ROOT / "hardware/led_board/led_board.step", *BOARD_TF["led_board"])
 crystal = box(X_SIPM, X_SIPM + CUBE, cy - 5, cy + 5, cz - 5, cz + 5)
 BOARDS = {"breakout": breakout, "module": module, "led_board": ledb}
+for _b in BOARDS:
+    _d = ROOT / "hardware" / _b
+    if (_d / f"{_b}.step").stat().st_mtime < (_d / f"{_b}.kicad_pcb").stat().st_mtime:
+        raise SystemExit(f"{_b}.step is older than its layout: run `make {_b}` first")
+    if (_d / f"{_b}.step.missing").exists() and not PARTIAL:
+        raise SystemExit(f"{_b}.step lacks component models:\n" + (_d / f"{_b}.step.missing").read_text() + PARTIAL_HELP)
+if not HAM and not PARTIAL:
+    raise SystemExit("reference/vendor-cad/hammond-1550Z124.stp is missing.\n" + PARTIAL_HELP)
 
 # ---------------- hardware ----------------
 # Every screw, insert and standoff, placed where it goes, so the fit checks see them. Threads are drawn at their
@@ -472,13 +483,28 @@ HARDWARE = {n: v[3] for n, v in HW.items()}
 
 
 # ---------------- fit checks ----------------
+NAMED = {}              # stand-ins made only for the checks
+
+
+def name_of(shape):
+    for group in (PARTS, BOARDS, HARDWARE, HAM, NAMED):
+        for n, s in group.items():
+            if (s.val() if isinstance(s, cq.Workplane) else s) is shape:
+                return n
+    return "an unnamed shape"
+
+
 def vol(a, b):
+    """Overlap volume, mm^3. Stops the build if the geometry kernel fails: no answer is not the same as no overlap."""
     a = a.val() if isinstance(a, cq.Workplane) else a
     b = b.val() if isinstance(b, cq.Workplane) else b
     try:
-        return a.intersect(b).Volume()
-    except Exception:
-        return float("nan")
+        v = a.intersect(b).Volume()
+    except Exception as e:
+        raise SystemExit(f"fit check failed: could not intersect {name_of(a)} with {name_of(b)} ({e}); nothing exported")
+    if not math.isfinite(v):
+        raise SystemExit(f"fit check failed: {name_of(a)} x {name_of(b)} gave {v}; nothing exported")
+    return v
 
 
 print(f"optical axis y={Y_AX:.2f} z={Z_AX:.2f}; module face x={X_MODF:.2f}, bare SiPM x={X_SIPM:.2f}, "
@@ -567,6 +593,7 @@ for p, part in PARTS.items():                     # each printed part must be on
 # a mated SMA plug on each breakout jack: coupling nut envelope from the jack's base out past its face
 plugs = [cyl_x(XB - SMA_BODY - 12.0, XB - 1.6, *brk(bx, by), PLUG_NUT) for bx, by in BRK_SMA]
 for name, pl in zip(("J1 STD", "J2 FAST", "J3 BIAS"), plugs):
+    NAMED[f"SMA plug on {name}"] = pl
     for p in PARTS:
         v = vol(PARTS[p], pl)
         if v >= 0.01:
@@ -601,7 +628,8 @@ for p, b in (("crystal_collar", "module"), ("breakout_frame", "breakout")):
     g = min(gap(PARTS[p].val(), s) for s in comps)
     bad += g < MIN_GAP
     print(f"  {'OK ' if g >= MIN_GAP else 'GAP'} {p:18s} nearest {b} component {g:.2f} mm (min {MIN_GAP})")
-v = vol(crystal.translate((0.05, 0, 0)), module)         # the cube on a 0.05 mm coupling pad touches only the SiPM
+NAMED["crystal"], NAMED["crystal on its coupling pad"] = crystal, crystal.translate((0.05, 0, 0))
+v = vol(NAMED["crystal on its coupling pad"], module)         # the cube on a 0.05 mm coupling pad touches only the SiPM
 bad += v >= 0.01
 print(f"  {'OK ' if v < 0.01 else 'HIT'} crystal            x module     {v:8.3f} mm^3")
 # feedthrough stand-ins inside the box: BNC flange Ø15.5 + body + adapter Ø15 to x = 43.5; M8 Ø13.4 to x = 16
@@ -625,6 +653,7 @@ feeds = FEEDS[0]
 for f in FEEDS[1:]:
     feeds = feeds.union(f)
 PARTS_CHECK = dict(PARTS, feedthroughs=feeds)
+NAMED["feedthroughs"] = feeds
 if HAM:
     print("ground boss tops z:", {k: round(v, 2) for k, v in BOSS_H.items()})
     for n, p in PARTS_CHECK.items():
@@ -699,7 +728,11 @@ if "box_lid" in HAM:
     bad += not ok
     print(f"  {'OK ' if ok else 'HIT'} lid clearance: nearest {worst_lid[0][1]} {worst_lid[0][0]:.2f} mm, then "
           + ", ".join(f"{n} {d:.1f}" for d, n in worst_lid[1:4]))
-print("FIT:", "clean" if not bad else f"{bad} problem(s)")
+print("FIT (PARTIAL, vendor models missing):" if PARTIAL else "FIT:", "clean" if not bad else f"{bad} problem(s)")
+if not HAM:
+    print("  SKIPPED: checks against the box itself (the Hammond model is not in reference/)")
+if bad:
+    raise SystemExit("fit check failed: nothing exported")
 
 # ---------------- exports ----------------
 TO_BED = {"-z": ((1, 0, 0), 0), "+z": ((1, 0, 0), 180), "-x": ((0, 1, 0), -90), "+x": ((0, 1, 0), 90),

@@ -38,7 +38,7 @@ def smear(e, rng):
 
 def load(setup):
     d = np.load(OUT / f"{setup}.npz")
-    return d["edep"], {k: d[k].item() for k in d.files if k != "edep"}
+    return d["edep"], {k: d[k].tolist() for k in d.files if k != "edep"}
 
 
 def main():
@@ -59,7 +59,7 @@ def main():
         else:
             gammas_s = UCI * CS137_GAMMA
             scale, unit, binw = gammas_s / m["n"], "counts per second per 10 keV (1 µCi)", 10
-            label = "Standard disc source: Cs-137, 1 µCi, 20 mm from the crystal"
+            label = "Standard disc source: Cs-137, 1 µCi, centre 21.6 mm from the crystal"
         win = abs(es - E) < 2 * sigma(E)
         peak = win.sum() * gammas_s / m["n"]
         full = (e > E - 1).sum() * gammas_s / m["n"]
@@ -67,7 +67,7 @@ def main():
         res[setup] = dict(gammas_per_s=gammas_s, primaries=m["n"], events_in_crystal=int(e.size),
                           full_energy_per_gamma=float((e > E - 1).sum() / m["n"]),
                           peak_window_kev=[E - 2 * sigma(E), E + 2 * sigma(E)],
-                          peak_rate_per_s=peak, full_energy_rate_per_s=full, total_rate_per_s=total)
+                          peak_rate_per_s=peak, peak_rate_stat_error=peak / np.sqrt(win.sum()), full_energy_rate_per_s=full, total_rate_per_s=total)
         if setup == "salt":
             res[setup]["salt_grams"] = grams
         bins = np.arange(0, E * 1.15 + binw, binw)

@@ -6,6 +6,7 @@ Builds a board from a kicad-cli netlist: loads footprints, links them to the sch
 symbols (so DRC schematic-parity works), assigns nets, then lets the caller place parts,
 draw tracks/vias/zones by explicit coordinates (mm), fill zones and save.
 """
+import json
 import re
 from pathlib import Path
 import zlib
@@ -46,6 +47,21 @@ def parse_netlist(path):
         name = _find(n, "name")[0][1]
         nets[name] = [(_find(x, "ref")[0][1], _find(x, "pin")[0][1]) for x in _find(n, "node")]
     return comps, nets
+
+
+# OSH Park two-layer service (docs.oshpark.com/services/two-layer): 6 mil track and space, 10 mil drill, 5 mil annular
+# ring, 15 mil copper to edge. The remaining limits are ours. Every board's layout script writes these to its project
+# file, so DRC checks all of them against the same numbers.
+FAB_RULES = {
+    "min_clearance": 0.1524, "min_track_width": 0.1524, "min_via_diameter": 0.5, "min_through_hole_diameter": 0.254,
+    "min_via_annular_width": 0.127, "min_copper_edge_clearance": 0.381, "min_hole_clearance": 0.25,
+    "min_hole_to_hole": 0.25, "min_silk_clearance": 0.0, "min_text_height": 0.7, "min_text_thickness": 0.1}
+
+
+def write_rules(pro):
+    d = json.load(open(pro))
+    d.setdefault("board", {}).setdefault("design_settings", {})["rules"] = FAB_RULES
+    json.dump(d, open(pro, "w"), indent=2)
 
 
 class Board:

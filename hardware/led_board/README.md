@@ -23,7 +23,10 @@ input; the LED, aimed at the bare SiPM inside the dark box, produces nanosecond 
 | CPK | Speed-up capacitor, not fitted | Sharpens the turn-on edge. Simulation shows it is not needed for pulses of 10 ns or longer. |
 | D2 | Schottky across the LED, not fitted | Reverse clamp. The Bivar LED has its own protection diode. |
 
-Keep the pulse amplitude at or below about 9 V (into 50 Ω) to stay inside the LED's 100 mA pulse rating.
+**Generator settings.** Load 50 Ω, low level 0 V, high level 5 V at most (the limit of a 10 Vpp generator), width 10 to
+100 ns, rate up to 50 kHz. Start at 2.5 V and work up. A steady 5 V would put 0.25 W in each of RT1 and RT2, so never
+drive the board with DC or a square wave; at these settings the duty cycle is at most 0.5 %. The LED's own limit is
+100 mA pulsed, about 9 V into 50 Ω.
 Simulated results for this circuit are in [simulation/README.md](../../simulation/README.md#results).
 
 ## Mechanics

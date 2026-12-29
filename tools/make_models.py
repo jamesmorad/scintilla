@@ -10,8 +10,8 @@ MicroFJ-60035-TSV  onsemi case outline 570CP side view: 0.37 + 0.09 mm body (0.4
                    Glass on top (0.37), chip below (0.09), "+" fiducial on the bump side beside F6, no top mark.
 SHT40 (DFN-4)      1.5 x 1.5 mm. Distributor listings give 0.50 or 0.55 mm for SHT40-AD1B; 0.55 used (conservative).
                    Sensor opening drawn as a shallow dimple on top.
-GCT RFPC-SMA28-F   vertical SMA jack, GCT drawing rev 1.0: 7.0 mm square flange 2.0 thick, mating face 7.80 above
-                   the board, 1/4-36 body (drawn as a plain Ø6.35 cylinder), legs and centre pin 5.70 below.
+GCT RFPC-SMA28-F   vertical SMA jack, GCT drawing rev 1.0: legs and pin 3.90 below the board, 7.0 mm square flange
+                   1.80 thick, mating face 9.60 above the board, 1/4-36 thread drawn as rings, not a helix.
 """
 from pathlib import Path
 import cadquery as cq
@@ -50,13 +50,20 @@ def sht40():
 
 
 def gct_sma():
-    face, tail = 7.80, 13.50 - 7.80
-    body = (cq.Workplane("XY").rect(7.0, 7.0).extrude(2.0).edges("|Z").fillet(0.2)
-            .faces(">Z").workplane().circle(6.35 / 2).extrude(face - 2.0)
+    flange, face, tail = 1.8, 9.6, 3.9
+    body = (cq.Workplane("XY").rect(7.0, 7.0).extrude(flange).edges("|Z").fillet(0.2)
+            .faces(">Z").workplane().circle(6.5 / 2).extrude(2.0)
+            .faces(">Z").workplane().circle(5.35 / 2).extrude(0.8)
+            .faces(">Z").workplane().circle(5.35 / 2).extrude(5.0)
             .faces(">Z").workplane().hole(4.1, 2.0))
+    z0, turns, pitch = 4.6, 6, 0.70                    # thread zone 4.6 to 8.8 mm above the board
+    pts = [(2.3, z0)] + [p for i in range(turns) for p in ((2.95, z0 + i * pitch), (6.35 / 2, z0 + (i + 0.4) * pitch),
+                                                           (6.35 / 2, z0 + (i + 0.6) * pitch))]
+    pts += [(2.95, z0 + turns * pitch), (2.3, z0 + turns * pitch)]
+    body = body.union(cq.Workplane("XZ").polyline(pts).close().revolve(360, (0, 0, 0), (0, 1, 0)))
     ptfe = cq.Workplane("XY").workplane(offset=face - 2.0).circle(4.1 / 2).circle(0.6).extrude(1.95)
     legs = (cq.Workplane("XY").workplane(offset=-tail)
-            .pushPoints([(sx * 2.54, sy * 2.54) for sx in (-1, 1) for sy in (-1, 1)]).rect(1.02, 1.02).extrude(tail))
+            .pushPoints([(sx * 2.54, sy * 2.54) for sx in (-1, 1) for sy in (-1, 1)]).rect(1.0, 1.0).extrude(tail))
     pin = cq.Workplane("XY").workplane(offset=-tail).circle(1.27 / 2).extrude(tail + face - 0.05)
     a = cq.Assembly(name="RFPC-SMA28-F")
     a.add(body.union(legs), name="body", color=cq.Color(0.85, 0.70, 0.35))

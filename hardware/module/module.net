@@ -839,7 +839,7 @@
 				(field
 					(name "Manufacturer") "Samtec Inc.")
 				(field
-					(name "MPN") "SFMC-103-01-L-D")
+					(name "MPN") "SFMC-103-01-S-D")
 				(field
 					(name "Footprint") "conn:Samtec_SFMC-103-01-L-D")
 				(field
@@ -859,7 +859,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "SFMC-103-01-L-D")
+				(value "SFMC-103-01-S-D")
 			)
 			(property
 				(name "Sheetname")
@@ -912,19 +912,19 @@
 			(ref "R1")
 			(value "1k")
 			(footprint "Resistor_SMD:R_0805_2012Metric")
-			(description "RES 1K 1% 1/8W 0805")
+			(description "RES 1K 1% 1/2W 0805")
 			(fields
 				(field
-					(name "Manufacturer") "YAGEO")
+					(name "Manufacturer") "Panasonic Electronic Components")
 				(field
-					(name "MPN") "RC0805FR-071KL")
+					(name "MPN") "ERJ-P06F1001V")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "RES 1K 1% 1/8W 0805")
+					(name "Description") "RES 1K 1% 1/2W 0805")
 			)
 			(libsource
 				(lib "Device")
@@ -933,11 +933,11 @@
 			)
 			(property
 				(name "Manufacturer")
-				(value "YAGEO")
+				(value "Panasonic Electronic Components")
 			)
 			(property
 				(name "MPN")
-				(value "RC0805FR-071KL")
+				(value "ERJ-P06F1001V")
 			)
 			(property
 				(name "Sheetname")
@@ -978,19 +978,19 @@
 			(ref "R2")
 			(value "470")
 			(footprint "Resistor_SMD:R_0805_2012Metric")
-			(description "RES 470 1% 1/8W 0805")
+			(description "RES 470 1% 1/2W 0805")
 			(fields
 				(field
-					(name "Manufacturer") "YAGEO")
+					(name "Manufacturer") "Panasonic Electronic Components")
 				(field
-					(name "MPN") "RC0805FR-07470RL")
+					(name "MPN") "ERJ-P06F4700V")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "RES 470 1% 1/8W 0805")
+					(name "Description") "RES 470 1% 1/2W 0805")
 			)
 			(libsource
 				(lib "Device")
@@ -999,11 +999,11 @@
 			)
 			(property
 				(name "Manufacturer")
-				(value "YAGEO")
+				(value "Panasonic Electronic Components")
 			)
 			(property
 				(name "MPN")
-				(value "RC0805FR-07470RL")
+				(value "ERJ-P06F4700V")
 			)
 			(property
 				(name "Sheetname")
@@ -1044,19 +1044,19 @@
 			(ref "R3")
 			(value "1.00k 0.1%")
 			(footprint "Resistor_SMD:R_0805_2012Metric")
-			(description "RES 1K 0.1% 25PPM 1/8W 0805")
+			(description "RES 1K 0.1% 1/4W 0805")
 			(fields
 				(field
-					(name "Manufacturer") "Susumu")
+					(name "Manufacturer") "Panasonic Electronic Components")
 				(field
-					(name "MPN") "RG2012P-102-B-T5")
+					(name "MPN") "ERJ-PB6B1001V")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "RES 1K 0.1% 25PPM 1/8W 0805")
+					(name "Description") "RES 1K 0.1% 1/4W 0805")
 			)
 			(libsource
 				(lib "Device")
@@ -1065,11 +1065,11 @@
 			)
 			(property
 				(name "Manufacturer")
-				(value "Susumu")
+				(value "Panasonic Electronic Components")
 			)
 			(property
 				(name "MPN")
-				(value "RG2012P-102-B-T5")
+				(value "ERJ-PB6B1001V")
 			)
 			(property
 				(name "Sheetname")

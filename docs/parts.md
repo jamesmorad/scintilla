@@ -43,12 +43,15 @@ and 10 % duty) is fitted; a Kingbright WP710A10ZGC (525 nm InGaN green) is the s
 The Bivar part has a built-in protection Zener across the LED. Its capacitance was swept in simulation: a 30 pF Zener
 removes about 10 % of the charge per pulse without changing the pulse shape.
 
-**Current sense.** R3 on the module, the reference for SiPM current, is a Susumu RG2012P 0.1 %, 25 ppm/K.
+**Bias and sense resistors.** R3 on the module, the reference for SiPM current, is a Panasonic ERJ-PB6B1001V (0.1 %,
+0.25 W); R1 and R2 are ERJ-P06 types (0.5 W). If the SiPM shorted at 35 V, R1 and R3 would dissipate 0.20 W each, more
+than an ordinary 0.125 W 0805 part allows.
 
 **Breakout SMA jacks.** GCT RFPC-SMA28-F, a vertical through-hole SMA jack (50 Ω, 6 GHz). Its hole pattern is
-the common one for vertical SMA jacks (four Ø1.70 legs on a 5.08 mm square, Ø1.50 centre), and it replaced the
-Amphenol 132134 on cost ($1.89 against $7.30). The mating face is 7.80 mm above the board (the Amphenol's is 9.53) and
-the legs are longer; they stand about 4.1 mm above the top face, under the module (5.97 mm). The drawing's title block
+the common one for vertical SMA jacks (on a 5.08 mm square, with recommended drills of Ø1.70 for the four legs and Ø1.50 for the centre pin), and it replaced the
+Amphenol 132134 on cost ($1.89 against $7.30). The mating face is 9.60 mm above the board, against the
+Amphenol's 9.53. The legs are 3.90 mm long and stand about 2.3 mm out of the top face, under the module (5.97 mm), so
+they need no trimming. The drawing's title block
 says "RP SMA" while its heading and DigiKey's listing say standard SMA (female socket): check that a standard SMA plug
 mates before soldering.
 
@@ -60,10 +63,10 @@ be added later. C0G spares of 22, 47 and 100 pF are on the order for tuning CPK.
 
 ## Availability
 
-The order list was checked against DigiKey in December 2026: every line active and in stock except the Samtec
-SFMC-103-01-L-D, on short backorder. Two lines were changed for stock: the LED board's 100 Ω termination resistors
-are Vishay CRCW0805100RFKEA (Yageo RC0805FR-07100RL was out of stock), and the paste is the 10 cc TS391SNL10 (the 5 cc
-TS391SNL was out of stock). Run `make order-check` for current figures.
+The order list was checked against DigiKey on 29 December 2026: every line active and in stock. Three lines were
+changed for stock. The module's 6-pin socket is the Samtec SFMC-103-01-**S**-D, identical to the -L-D version except for
+thicker gold on the contacts (30 against 10 µin). The LED board's 100 Ω termination resistors are Vishay
+CRCW0805100RFKEA, and the paste is the 10 cc TS391SNL10. Run `make order-check` for current figures.
 
 ## Dark box I²C feedthrough
 

@@ -91,8 +91,8 @@ ROUTE = {
     "fast_mod_top": (2.4, 0.3), "fast_mod_bot": (18.2, 0.3),
     "anode_to_C4": (4.9, 0.3), "std_mod": (1.5, 0.3),
     "K_to_C3": (5.5, 0.3), "C3_to_C2": (2.4, 0.3), "C2_to_R2": (1.9, 0.3),
-    # breakout (36x36 mm)
-    "fast_brk": (16.9, 0.8), "std_brk": (19.6, 0.8),
+    # breakout (41x36 mm): header to jack, and the branch from the jack to the unfitted termination (an open stub)
+    "fast_brk": (11.8, 0.8), "std_brk": (14.0, 0.8), "fast_stub": (5.1, 0.8), "std_stub": (5.6, 0.8),
     # LED board
     "led_sig": (11.0, 0.6), "led_a": (7.7, 0.4),
 }
@@ -152,6 +152,7 @@ def module_and_breakout(ideal=False, L_conn=None, lumped=False, C2=1e-6, scope_b
             s += (f"* Samtec SFMC/TFM mated pin ({sig})\nCJ{sig}a {sig}J 0 {A['C_conn']/2}\nLJ{sig} {sig}J {sig}B {Lc}\n"
                   f"CJ{sig}b {sig}B 0 {A['C_conn']/2}\n")
         s += tl("sb", "STDB", "STD_SMA", "std_brk") + tl("fb", "FASTB", "FAST_SMA", "fast_brk")
+        s += tl("ss", "STD_SMA", "STD_OPEN", "std_stub") + tl("fs", "FAST_SMA", "FAST_OPEN", "fast_stub")
         s += ("CSMA1 STD_SMA 0 0.3p\nCSMA2 FAST_SMA 0 0.3p\n"
               "* coax to scope: matched, so modelled as a direct 50 ohm feed-through termination\n"
               "RSL STD_SMA STD_SCOPE 1m\nRSTD STD_SCOPE 0 50\nRFL FAST_SMA FAST_SCOPE 1m\nRFAST FAST_SCOPE 0 50\n")
@@ -166,18 +167,29 @@ def module_and_breakout(ideal=False, L_conn=None, lumped=False, C2=1e-6, scope_b
 
 
 def run(netlist, analysis, vectors, title="sim"):
-    """Run ngspice in batch, return dict of numpy arrays (first key is the sweep variable)."""
+    """Run ngspice in batch, return dict of numpy arrays (first key is the sweep variable). Raises if ngspice reports
+    an error or a transient stops before its end time."""
     with tempfile.TemporaryDirectory() as d:
         out = Path(d) / "out.txt"
         deck = (f"* {title}\n{netlist}\n.options reltol=1e-4 method=gear\n.control\nset wr_singlescale\nset wr_vecnames\n"
                 f"{analysis}\nwrdata {out} {' '.join(vectors)}\n.endc\n.end\n")
         (Path(d) / "deck.cir").write_text(deck)
         r = subprocess.run(["ngspice", "-b", str(Path(d) / "deck.cir")], capture_output=True, text=True, timeout=1800)
-        if not out.exists():
+        if r.returncode or not out.exists():
             raise RuntimeError(f"ngspice failed for {title}:\n{r.stdout[-2000:]}\n{r.stderr[-2000:]}")
         lines = out.read_text().split("\n")
         names = lines[0].split()
         data = np.loadtxt(lines[1:])
+        if not np.isfinite(data).all():
+            raise RuntimeError(f"{title}: non-finite values in the results")
+        a = analysis.split()
+        if a[0] == "ac" and data[-1, 0] < 0.999 * float(a[4]):
+            raise RuntimeError(f"{title}: AC sweep stopped at {data[-1, 0]:.3g} Hz of {a[4]} Hz")
+        if a[0] == "tran":
+            unit = {"p": 1e-12, "n": 1e-9, "u": 1e-6, "m": 1e-3}
+            stop = float(a[2][:-1]) * unit[a[2][-1]] if a[2][-1] in unit else float(a[2])
+            if data[-1, 0] < 0.999 * stop:
+                raise RuntimeError(f"{title}: transient stopped at {data[-1, 0]:.3g} s of {stop:.3g} s\n{r.stdout[-1500:]}")
         return {n: data[:, i] for i, n in enumerate(names)}
 
 

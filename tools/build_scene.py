@@ -196,7 +196,8 @@ def footprints(board):
 
 
 def own_model(fp):
-    return any("lib/3d" in m for m in fp["models"])
+    """True if the STEP in hardware/lib/3d is shown as it is. The SMA jack has a more detailed model in parts3d.py."""
+    return any("lib/3d" in m for m in fp["models"]) and "SMA_GCT" not in fp["fpid"]
 
 
 def place(fp, lo, hi, t_pcb):

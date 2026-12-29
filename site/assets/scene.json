@@ -236,17 +236,6 @@
    "description": "CAP CER 10UF 25V X5R 0805",
    "dnp": false
   },
-  "breakout__C3": {
-   "label": "C3",
-   "kind": "component",
-   "board": "breakout",
-   "value": "100n",
-   "footprint": "C_0805_2012Metric",
-   "mpn": "CL21B104KBCNNNC",
-   "manufacturer": "Samsung Electro-Mechanics",
-   "description": "CAP CER 0.1UF 50V X7R 0805",
-   "dnp": false
-  },
   "breakout__D1": {
    "label": "D1",
    "kind": "component",
@@ -344,6 +333,17 @@
    "mpn": "RC0805FR-074K7L",
    "manufacturer": "YAGEO",
    "description": "RES 4.7K 1% 1/8W 0805",
+   "dnp": false
+  },
+  "breakout__R5": {
+   "label": "R5",
+   "kind": "component",
+   "board": "breakout",
+   "value": "1k",
+   "footprint": "C_0805_2012Metric",
+   "mpn": "ERJ-P06F1001V",
+   "manufacturer": "Panasonic Electronic Components",
+   "description": "RES 1K 1% 1/2W 0805",
    "dnp": false
   },
   "module_layer0": {
@@ -482,7 +482,7 @@
    "board": "module",
    "value": "J_D digital",
    "footprint": "Samtec_SFMC-103-01-L-D",
-   "mpn": "SFMC-103-01-L-D",
+   "mpn": "SFMC-103-01-S-D",
    "manufacturer": "Samtec Inc.",
    "description": "CONN RCPT 6POS 1.27MM 2ROW TH GOLD",
    "dnp": false
@@ -493,9 +493,9 @@
    "board": "module",
    "value": "1k",
    "footprint": "R_0805_2012Metric",
-   "mpn": "RC0805FR-071KL",
-   "manufacturer": "YAGEO",
-   "description": "RES 1K 1% 1/8W 0805",
+   "mpn": "ERJ-P06F1001V",
+   "manufacturer": "Panasonic Electronic Components",
+   "description": "RES 1K 1% 1/2W 0805",
    "dnp": false
   },
   "module__R2": {
@@ -504,9 +504,9 @@
    "board": "module",
    "value": "470",
    "footprint": "R_0805_2012Metric",
-   "mpn": "RC0805FR-07470RL",
-   "manufacturer": "YAGEO",
-   "description": "RES 470 1% 1/8W 0805",
+   "mpn": "ERJ-P06F4700V",
+   "manufacturer": "Panasonic Electronic Components",
+   "description": "RES 470 1% 1/2W 0805",
    "dnp": false
   },
   "module__R3": {
@@ -515,9 +515,9 @@
    "board": "module",
    "value": "1.00k 0.1%",
    "footprint": "R_0805_2012Metric",
-   "mpn": "RG2012P-102-B-T5",
-   "manufacturer": "Susumu",
-   "description": "RES 1K 0.1% 25PPM 1/8W 0805",
+   "mpn": "ERJ-PB6B1001V",
+   "manufacturer": "Panasonic Electronic Components",
+   "description": "RES 1K 0.1% 1/4W 0805",
    "dnp": false
   },
   "module__R7": {

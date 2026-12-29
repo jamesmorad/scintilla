@@ -3,7 +3,7 @@
 Bias:    J_A.1 BIAS -> R1/C1 -> R2/C2 -> C3 at the SiPM cathode (K).
 Signal:  anode (A) -> C4 (DC block) -> J_A.4 STD;  fast output (FO) -> J_A.7 FAST.
 Sense:   anode DC return through R3 (1.00k 0.1%) -> R7/C5 -> U2 AIN3 (single-ended; unused AINx, ADDR, ALERT/RDY no-connect).
-         Bias voltage is measured on the carrier; R1+R2 drop (1.47k x I_sipm) corrected in firmware from AIN3.
+         Bias voltage is measured on the carrier; R1+R2+R3 drop (2.47k x I_sipm) corrected in firmware from AIN3.
 Monitor: U3 SHT40 (T/RH) beside the SiPM, U4 24AA02E48 EEPROM (unique ID + calibration), all on I2C (J_D).
 """
 import sys; sys.path.insert(0, "tools")
@@ -61,7 +61,7 @@ s.add("#FLG02", "power", "PWR_FLAG", "PWR_FLAG", "", (266.7, 101.6), nets={"1": 
 s.add("#FLG03", "power", "PWR_FLAG", "PWR_FLAG", "", (276.86, 101.6), nets={"1": "BIAS"}, in_bom=False)
 s.note("Interface: docs/module-interface.md. 50 ohm loads and I2C pull-ups live on the carrier.", 50.8, 25.4)
 s.note("D1 NC bumps (30) -> GND per onsemi AND9793. U2: VSENSE on AIN3; ADDR=GND -> 0x48; ALERT/RDY unused (NC).", 50.8, 30.48)
-s.note("Bias is measured on the carrier; firmware corrects the R1+R2 drop using I_sipm from AIN3. I2C idle during acquisition.", 50.8, 35.56)
+s.note("Bias is measured on the carrier; firmware corrects the R1+R2+R3 drop (2.47k) using I_sipm from AIN3. I2C idle during acquisition.", 50.8, 35.56)
 import parts
 parts.apply(s, "module")
 s.write(D / "module.kicad_sch")

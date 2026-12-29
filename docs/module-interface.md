@@ -1,6 +1,6 @@
 # Detector module ↔ carrier board interface
 
-Version 0.2, draft. This is the contract both sides design to.
+Version 0.3, draft. This is the contract both sides design to.
 A *module* carries one scintillator + SiPM readout; a *carrier* (bench breakout,
 spectrometer main board, future boards) supplies power and receives signals.
 Change this document first, then the boards.
@@ -31,7 +31,8 @@ Change this document first, then the boards.
   if 1.27 mm mating parts prove fiddly; the pinout below is pitch-independent.
 - **Keying:** the analog header is 2×4 and the digital header is 2×3, so the
   module cannot be inserted rotated 180°.
-- **Parts:** Samtec **SFMC-104/103-01-L-D** sockets on the module's bottom, Samtec **TFM-104/103-01-L-D**
+- **Parts:** Samtec **SFMC-104/103-01-x-D** sockets on the module's bottom (x is the gold thickness, L or S;
+  they are otherwise the same part), Samtec **TFM-104/103-01-L-D**
   shrouded headers on the carrier. The TFM shroud (2.22 mm beyond the pins on every side, 5.59 mm tall) would not fit
   on the 25 mm module, so the genders are swapped from the original plan. The shroud also guides the module in.
   Footprints and models are generated from Samtec's STEP files by `tools/make_samtec.py`.
@@ -74,10 +75,10 @@ Every signal pin has ground neighbours; BIAS, STD and FAST are not adjacent to e
 
 | Line | Direction | Spec |
 |---|---|---|
-| BIAS | carrier → module | 0 to +35 V DC on SiPM cathode via module RC filter. Normal current < 100 µA. Ripple ≤ ~10 mV acceptable at carrier. Fault-limited by module series R (~2.5 kΩ total). |
+| BIAS | carrier → module | Positive DC to the SiPM cathode through the module's RC filter. **Operating: V_bd + 1 V to V_bd + 6 V**, with V_bd measured at the working temperature (onsemi: 24.2 to 24.7 V, +21.5 mV/°C). **Until V_bd is measured, 29.5 V at most, all errors included, and only at 15 to 30 °C.** The capacitors on the bias and signal path are rated for at least 50 V; the resistors are limited by dissipation (§6). Normal current < 100 µA. Ripple ≤ ~10 mV at the carrier. DC path resistance 2.47 kΩ (R1 + R2 + R3). |
 | STD | module → carrier | Positive pulses, AC-coupled (1 µF) on module. Carrier terminates in 50 Ω to GND. ~100 mV peak at 662 keV for a 6 mm J-series + CsI(Tl) (estimate, to be measured). |
 | FAST | module → carrier | Positive, ~ns rise, 50 Ω. Optional: carrier may leave unconnected or terminate. |
-| 3V3 | carrier → module | 3.3 V ±5 %, < 5 mA. |
+| 3V3 | carrier → module | 3.3 V ±5 %, < 5 mA for the module. **The carrier must hold a permanent load of at least 3 mA on this rail**, still connected when the source is not (see §6). Mandatory whenever BIAS is applied. |
 | SDA / SCL | bidirectional | I²C, 100 kHz standard mode. Pull-ups (4.7 kΩ) on the carrier. **Bus idle during acquisition windows.** |
 | GND | — | Single ground; continuous plane on both boards. Analog returns flow through J_A grounds, digital through J_D grounds. |
 
@@ -86,7 +87,7 @@ Every signal pin has ground neighbours; BIAS, STD and FAST are not adjacent to e
 | Address | Device | Purpose |
 |---|---|---|
 | 0x44 | SHT40 | Temperature (bias compensation) + RH (enclosure dryness) |
-| 0x48 | ADS1115 (ADDR→GND) | SiPM current: V_SENSE = I × 1.00 kΩ on AIN3, single-ended (AIN0–2 grounded, ALERT/RDY NC) |
+| 0x48 | ADS1115 (ADDR→GND) | SiPM current: V_SENSE = I × 1.00 kΩ on AIN3, single-ended (AIN0–2 grounded, ALERT/RDY NC). The 11 kΩ source loads the ADC input: reads about 0.2 % low on the ±2.048 V range and 1.5 % low on ±0.512 V and ±0.256 V. Calibrate each range used against a known current |
 | 0x50 | 24AA02E48T-I/OT (SOT-23-5) | Unique 48-bit ID + calibration record |
 
 ### EEPROM calibration record (draft)
@@ -104,10 +105,22 @@ Written on the bench after characterization; read by every carrier at startup.
 
 ## 6. Protection notes
 
-- SiPM short at full bias: ~13 mA through the module's series resistors; V_SENSE
-  could reach ~13 V. **R7 (10 kΩ) limits ADS1115 input-clamp current to ~1 mA**.
+- **SiPM short, steady state:** 14 mA at 35 V through R1 + R2 + R3. By calculation, R1 and R3 then dissipate 0.20 W
+  each and R2 0.09 W, in parts rated 0.5, 0.25 and 0.5 W. This is not a qualified fault rating: switch the bias off as
+  soon as the current rises. Do not count on a bench supply's current limit, which on a 3 A supply is only accurate to
+  about 5 mA. The anode sits at up to ~14 V. **R7 (10 kΩ) limits the ADS1115's input-clamp current to about 1.0 to 1.3 mA**.
   R7 is a protection part; do not reduce it.
-- Carrier should power 3V3 before or with BIAS, and BIAS should ramp up rather than step on.
+- **The 3V3 rail during a short:** that clamp current flows into 3V3. It exceeds what the module draws, and a regulator
+  cannot sink it, so an unloaded rail would rise and stress U2, U3, U4 and the host. The carrier's permanent load
+  absorbs it: 1 kΩ takes 3.1 mA or more. With the 3V3 source off, the rail can still sit near 1.3 V during a short, enough to
+  half-power the ICs. If 3V3 is lost, take the bias to zero.
+- **SiPM short, transient:** C2 discharges through the short and C4 into the STD load. At 30 V, with 1 m of coax and a
+  50 Ω load at the scope, simulation gives a 35 V peak on STD, decaying with a time constant near 25 µs (about 220 µJ into the load),
+  and a 4.4 V peak on FAST (about 11 nJ). No supply limit prevents this. The STD termination needs a pulse rating that covers it.
+  Terminate STD and FAST once each, at the scope. Terminating at the carrier instead leaves the far end of the cable open: the same fault
+  then reaches 62 V at the scope. **Never connect STD
+  straight to an RF amplifier.** An amplifier on FAST needs a clamp or limiter chosen for its input rating.
+- Power 3V3 before BIAS, and ramp BIAS up from 0 V. Shut down in the reverse order.
 
 ## 7. Open items
 
@@ -115,7 +128,7 @@ Written on the bench after characterization; read by every carrier at startup.
 - [x] Module outline and mounting holes (26 × 26 mm); crystal collar designed for the dark box
 - [x] SiPM TSV footprint/pinout confirmed from onsemi case 570CP (ODCSP36, 1.0 mm pitch, Cu Ø0.27 NSMD, mask Ø0.47)
 - [x] EEPROM: 24AA02E48T-I/OT, 0x50
-- [ ] Bias voltage is measured on the carrier, not the module; firmware subtracts (R1+R2) × I_SiPM (~15 mV at 10 µA)
+- [ ] Bias voltage is measured on the carrier, not the module; firmware subtracts (R1 + R2 + R3) × I_SiPM, since the anode sits at I × R3 (25 mV at 10 µA)
 - [x] Circuit simulation of the module and breakout ([simulation](../simulation/README.md))
 - [x] Gamma-transport simulation (Geant4) of the crystal and enclosure ([gamma simulation](../simulation/geant4/README.md))
 
@@ -123,6 +136,6 @@ Written on the bench after characterization; read by every carrier at startup.
 
 - **Bench breakout v1** (`hardware/breakout/`, 41 × 36 mm): top face carries only the sockets (plus four 0805 passives
   under the module); every connector is vertical on the back: STD/FAST vertical SMA with DNP 49.9 Ω loads (terminate
-  at the scope), BIAS on a third vertical SMA with a reverse clamp, Qwiic + 4.7 k pull-ups, no test loops. The board is the dark
-  box's end wall, so every cable plugs in from outside. Module offset on the
+  at the scope), BIAS on a third vertical SMA with a reverse clamp, Qwiic + 4.7 k pull-ups, no test loops. The board sits
+  inside the dark box and reaches the wall connectors through short cables. Module offset on the
   carrier (5, 5) mm. The sockets are placed from the coordinates in §2 and checked pin by pin.
