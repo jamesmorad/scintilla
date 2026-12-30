@@ -26,6 +26,11 @@ the box, its connectors and cables, solder paste, and the bench-side BNC tees, t
 adapter. Run
 `make order-check` first for live stock and prices.
 
+**The quantities already include spares** for hand assembly, so there is no need to add more. The boards' resistors and
+capacitors come in tens or more, the small fine-pitch parts and the UV LED have two extra, and each module socket has one
+extra. The SiPM, SMA jacks and board headers are exact counts. The rules are in
+[`tools/bom.py`](../tools/bom.py).
+
 ## 3. From other suppliers
 
 | Item | Notes |

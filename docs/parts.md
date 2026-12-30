@@ -5,8 +5,9 @@ manufacturer, part number and description fields written from it, and KiCad copi
 `make bom` writes each board's `bom.csv` and the combined order list [`digikey_order.csv`](digikey_order.csv): parts
 for two modules and three each of the breakout and LED boards (`BUILD` in [`tools/bom.py`](../tools/bom.py); OSH Park
 supplies boards in threes), plus one dark box with its cables, adapters and solder paste. SMD resistors and capacitors
-are rounded up to ten and the small fine-pitch parts carry two spares, to allow for losses during hand assembly. The list uploads directly to a DigiKey
-list or BOM Manager.
+are rounded up to ten and the small fine-pitch parts carry two spares, to allow for losses during hand assembly. Extra
+spares are set in `MORE` in the same file: one of each module socket, two UV LEDs and ten 0.1 µF 0603 capacitors. The
+list uploads directly to a DigiKey list or BOM Manager.
 
 `make order-check` runs [`tools/digikey.py`](../tools/digikey.py) against DigiKey's Product Information API (v4) and
 reports each line's status, stock and price. It needs API credentials in a `.env` file at the repository root

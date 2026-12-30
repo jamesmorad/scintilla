@@ -22,10 +22,16 @@ KC = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
 BOARDS = ["module", "breakout", "led_board"]
 BUILD = {"module": 2, "breakout": 3, "led_board": 3}  # OSH Park sends 3 of each; the SiPM module is the costly one
 PLUS2 = {"RG2012P-102-B-T5", "ADS1115IDGSR", "SHT40-AD1B-R2", "24AA02E48T-I/OT", "1N4148W-E3-08", "BM04B-SRSS-TB"}
+# more spares than the rules above give: fine-pitch sockets, the LED, and a tiny cap the build uses eight of
+MORE = {"SFMC-104-01-L-D": 1, "SFMC-103-01-S-D": 1, "UV3TZ-405-15": 2, "CC0603KRX7R9BB104": 10}
 PER_LED_BOARD = {"WP710A10ZGC"}  # extras that go one per LED board
 
 
 def with_spares(mpn, qty, footprint):
+    return rounded(mpn, qty, footprint) + MORE.get(mpn, 0)
+
+
+def rounded(mpn, qty, footprint):
     if mpn in PLUS2:
         return qty + 2
     if footprint.startswith(("Resistor_SMD:", "Capacitor_SMD:")):
