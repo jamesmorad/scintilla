@@ -75,7 +75,7 @@ Every signal pin has ground neighbours; BIAS, STD and FAST are not adjacent to e
 
 | Line | Direction | Spec |
 |---|---|---|
-| BIAS | carrier → module | Positive DC to the SiPM cathode through the module's RC filter. **Operating: V_bd + 1 V to V_bd + 6 V**, with V_bd measured at the working temperature (onsemi: 24.2 to 24.7 V, +21.5 mV/°C). **Until V_bd is measured, 29.5 V at most, all errors included, and only at 15 to 30 °C.** The capacitors on the bias and signal path are rated for at least 50 V; the resistors are limited by dissipation (§6). Normal current < 100 µA. Ripple ≤ ~10 mV at the carrier. DC path resistance 2.47 kΩ (R1 + R2 + R3). |
+| BIAS | carrier → module | Positive DC to the SiPM cathode through the module's RC filter. **Operating: V_bd + 1 V to V_bd + 6 V**, with V_bd measured at the working temperature (onsemi: 24.2 to 24.7 V, +21.5 mV/°C). **Until V_bd is measured, 29.5 V at most, at room temperature.** The capacitors on the bias and signal path are rated for at least 50 V; the resistors are limited by dissipation (§6). Normal current < 100 µA. Ripple ≤ ~10 mV at the carrier. DC path resistance 2.47 kΩ (R1 + R2 + R3). |
 | STD | module → carrier | Positive pulses, AC-coupled (1 µF) on module. Carrier terminates in 50 Ω to GND. ~100 mV peak at 662 keV for a 6 mm J-series + CsI(Tl) (estimate, to be measured). |
 | FAST | module → carrier | Positive, ~ns rise, 50 Ω. Optional: carrier may leave unconnected or terminate. |
 | 3V3 | carrier → module | 3.3 V ±5 %, < 5 mA for the module. **The carrier must hold a permanent load of at least 3 mA on this rail**, still connected when the source is not (see §6). Mandatory whenever BIAS is applied. |
@@ -116,7 +116,8 @@ Written on the bench after characterization; read by every carrier at startup.
   half-power the ICs. If 3V3 is lost, take the bias to zero.
 - **SiPM short, transient:** C2 discharges through the short and C4 into the STD load. At 30 V, with 1 m of coax and a
   50 Ω load at the scope, simulation gives a 35 V peak on STD, decaying with a time constant near 25 µs (about 220 µJ into the load),
-  and a 4.4 V peak on FAST (about 11 nJ). No supply limit prevents this. The STD termination needs a pulse rating that covers it.
+  and a 4.4 V peak on FAST (about 11 nJ). No supply limit prevents this. An ordinary 50 Ω terminator may not survive it: check it with a meter after any
+  short.
   Terminate STD and FAST once each, at the scope. Terminating at the carrier instead leaves the far end of the cable open: the same fault
   then reaches 62 V at the scope. **Never connect STD
   straight to an RF amplifier.** An amplifier on FAST needs a clamp or limiter chosen for its input rating.

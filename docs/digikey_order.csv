@@ -4,7 +4,7 @@ Quantity,Manufacturer Part Number,Manufacturer,Description,Customer Reference
 10,C1608C0G2A102J080AA,TDK Corporation,CAP CER 1000PF 100V C0G 0603,module: C3
 10,CC0603KRX7R9BB104,YAGEO,CAP CER 0.1UF 50V X7R 0603,"module: C5,C6,C7,C8"
 2,MICROFJ-60035-TSV-TR,onsemi,SiPM 6MM 35UM J-SERIES TSV BGA36,module: D1
-4,SFMC-104-01-L-D,Samtec Inc.,CONN RCPT 8POS 1.27MM 2ROW TH GOLD,module: JA; bench: two dummy-load plugs
+2,SFMC-104-01-L-D,Samtec Inc.,CONN RCPT 8POS 1.27MM 2ROW TH GOLD,module: JA
 2,SFMC-103-01-S-D,Samtec Inc.,CONN RCPT 6POS 1.27MM 2ROW TH GOLD,module: JD
 10,ERJ-P06F1001V,Panasonic Electronic Components,RES 1K 1% 1/2W 0805,module: R1; breakout: R5
 10,ERJ-P06F4700V,Panasonic Electronic Components,RES 470 1% 1/2W 0805,module: R2
@@ -30,14 +30,11 @@ Quantity,Manufacturer Part Number,Manufacturer,Description,Customer Reference
 5,CC0805JRNPO9BN470,YAGEO,"CAP CER 47PF 50V C0G 0805 (LED board CPK, not fitted by default)",not on a board
 5,CC0805JRNPO9BN101,YAGEO,CAP CER 100PF 50V C0G 0805 (LED board CPK tuning spare),not on a board
 1,MINISQUEEGE-1,Chip Quik Inc.,STENCIL SQUEEGEE (module paste stencil),not on a board
-3,31-208-RFX,Amphenol RF,"ADAPT BNC TEE JACK-PLUG-JACK 50 OHM (STD, FAST at the oscilloscope; BIAS meter tap at the box)",not on a board
-2,27-9008,Cinch Connectivity Solutions AIM-Cambridge,"BNC PLUG TERMINATOR 50 OHM (one for FAST; one spare and test sample, not cleared for STD)",not on a board
-2,BU-00260,Mueller Electric Co,"ADAPT BNC JACK TO DOUBLE BANANA PLUG (bias supply, BIAS meter)",not on a board
-2,R82EC3470DQ70K,KEMET,CAP FILM 0.47UF 100V RADIAL (bench: termination pulse test),not on a board
-2,ROX1SJ2K7,TE Connectivity Passive Product,RES 2.7K 5% 1W AXIAL (bench: bias dummy load),not on a board
-2,ROX1SJ10K,TE Connectivity Passive Product,RES 10K 5% 1W AXIAL (bench: 3V3 injection),not on a board
-2,SFR25H0001004JA500,Vishay Beyschlag/Draloric/BC Components,RES 1M 5% 1/2W AXIAL (bench: bias dummy load),not on a board
+2,31-208-RFX,Amphenol RF,"ADAPT BNC TEE JACK-PLUG-JACK 50 OHM (STD, FAST at the oscilloscope)",not on a board
+2,27-9008,Cinch Connectivity Solutions AIM-Cambridge,"BNC PLUG TERMINATOR 50 OHM (STD, FAST, on the tees)",not on a board
+1,BU-00260,Mueller Electric Co,ADAPT BNC JACK TO DOUBLE BANANA PLUG (bias supply),not on a board
 1,TS391SNL10,Chip Quik Inc.,SOLDER PASTE SAC305 T4 NO-CLEAN 10CC (module reflow),not on a board
+1,4900,Adafruit Industries LLC,QT PY RP2040 (I2C host and 3.3 V source for the module),not on a board
 1,855-004-103R004,NorComp Inc.,CONN M8 4POS MALE PANEL REAR MOUNT SOLDER CUP (dark box I2C feedthrough),not on a board
 1,8-04AFFM-SL7A01,Amphenol LTW,"CBL M8 4POS FEMALE TO WIRE 1M (dark box I2C, outside run)",not on a board
 2,5384,Adafruit Industries LLC,STEMMA QT/QWIIC CABLE 300MM (cut in half: Qwiic pigtails for the M8 feedthrough),not on a board

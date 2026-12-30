@@ -74,16 +74,11 @@ EXTRAS = [
     (Y, "CC0805JRNPO9BN101", "CAP CER 100PF 50V C0G 0805 (LED board CPK tuning spare)", 5),
     ("Chip Quik Inc.", "MINISQUEEGE-1", "STENCIL SQUEEGEE (module paste stencil)", 1),
     # bench side of the coax channels: the oscilloscope has 1 Mohm inputs, so STD and FAST are terminated at a tee
-    ("Amphenol RF", "31-208-RFX", "ADAPT BNC TEE JACK-PLUG-JACK 50 OHM (STD, FAST at the oscilloscope; BIAS meter tap at the box)", 3),
-    ("Cinch Connectivity Solutions AIM-Cambridge", "27-9008", "BNC PLUG TERMINATOR 50 OHM (one for FAST; one spare and test sample, not cleared for STD)", 2),
-    ("Mueller Electric Co", "BU-00260", "ADAPT BNC JACK TO DOUBLE BANANA PLUG (bias supply, BIAS meter)", 2),
-    # checks before first power (hardware/breakout/README.md, bench procedure)
-    ("Samtec Inc.", "SFMC-104-01-L-D", "bench: two dummy-load plugs", 2),
-    ("KEMET", "R82EC3470DQ70K", "CAP FILM 0.47UF 100V RADIAL (bench: termination pulse test)", 2),
-    ("TE Connectivity Passive Product", "ROX1SJ2K7", "RES 2.7K 5% 1W AXIAL (bench: bias dummy load)", 2),
-    ("TE Connectivity Passive Product", "ROX1SJ10K", "RES 10K 5% 1W AXIAL (bench: 3V3 injection)", 2),
-    ("Vishay Beyschlag/Draloric/BC Components", "SFR25H0001004JA500", "RES 1M 5% 1/2W AXIAL (bench: bias dummy load)", 2),
+    ("Amphenol RF", "31-208-RFX", "ADAPT BNC TEE JACK-PLUG-JACK 50 OHM (STD, FAST at the oscilloscope)", 2),
+    ("Cinch Connectivity Solutions AIM-Cambridge", "27-9008", "BNC PLUG TERMINATOR 50 OHM (STD, FAST, on the tees)", 2),
+    ("Mueller Electric Co", "BU-00260", "ADAPT BNC JACK TO DOUBLE BANANA PLUG (bias supply)", 1),
     ("Chip Quik Inc.", "TS391SNL10", "SOLDER PASTE SAC305 T4 NO-CLEAN 10CC (module reflow)", 1),
+    ("Adafruit Industries LLC", "4900", "QT PY RP2040 (I2C host and 3.3 V source for the module)", 1),
     # dark box I2C feedthrough (docs/parts.md): M8 A-coded 4-pin, rear panel mount, walls up to ~3.5 mm
     ("NorComp Inc.", "855-004-103R004", "CONN M8 4POS MALE PANEL REAR MOUNT SOLDER CUP (dark box I2C feedthrough)", 1),
     ("Amphenol LTW", "8-04AFFM-SL7A01", "CBL M8 4POS FEMALE TO WIRE 1M (dark box I2C, outside run)", 1),

@@ -35,55 +35,20 @@ I²C come out on connectors on the back. It is the first carrier built to
 
 ## Bench procedure
 
-**The detector has not been powered yet.** Steps 1 and 2 come before the first module is plugged in, and first power waits until they
-pass.
+The detector has not been powered yet.
 
-Rules for every state:
-- Change nothing while the bias is on. Between states, take the bias to 0 V, turn the output off, and wait until a meter
-  reads under 1 V on BIAS. Then turn 3V3 off.
-- Read BIAS with a meter on a BNC tee at the box's outside BIAS connector, and 3V3 where the M8 cable joins the host's Qwiic lead,
-  also outside. Both stay connected, so the box never has to be opened and nothing is moved to take a reading.
-- One 3V3 source only: the host or the bench supply's third channel, never both joined.
-- 3V3 goes on before the bias and off after it. It must be a real 3.3 V source: the sensors do not run from the bias. If 3V3 is
-  lost, take the bias to zero at once.
-- STD and FAST are each terminated in 50 Ω at the oscilloscope, once. R1 and R2 stay unfitted.
-- Set the supply's overvoltage protection to 30 V. It is a backstop, not the limit. The current limit (10 mA) is accurate only to about
-  5 mA on a 3 A supply; it protects D1, nothing else.
+**1. Before plugging in the module.** With a meter, check the polarity and voltage of the bias cable: wrong polarity or too much voltage is what
+damages a SiPM. Check that 3V3 reads 3.3 V (3.135 to 3.465 V), and that it reads about 1 kΩ to ground with the power off (R5). Switch the bias on
+and off at 26.5 V and check on the oscilloscope that it does not overshoot. Set the supply's overvoltage protection to 30 V.
 
-**1. No module.** Check the polarity and voltage of the bias cable with a meter before connecting it. Check that 3V3 to ground reads about
-1 kΩ (R5). Switch the bias output on and off at 26.5 V and watch BIAS on the oscilloscope for overshoot, through a 10× probe. Find where the
-overvoltage protection really trips. With the box open and the bias off, compare 3V3 at the board with 3V3 at the outside tap
-and note the difference. That is the cable drop at R5's 3.3 mA. The module can add up to 5 mA, so allow three times that difference in step 3.
+**2. First bias.** Bias off: plug in the module, connect STD and FAST with a 50 Ω terminator each at the oscilloscope, and close the box. Turn on 3V3
+and check that the ADS1115 and SHT40 answer. Ramp the bias from 0 V to **26.5 V**, watching the current. Expect microamps; turn the bias off if it
+passes 100 µA. 26.5 V is about 2 V over breakdown (24.2 to 24.7 V at onsemi's reference temperature, 21.5 mV lower for each °C colder).
 
-**2. Dummy loads, still no module.** Never clip or probe the 1.27 mm header pins. Make two dummy plugs instead: solder each bias load
-across the tails of pins 1 (BIAS) and 2 (GND) of a spare SFMC-104 socket, with heat-shrink on both leads, and mark pin 1. With everything off, plug one
-into JA and check with a meter at the BIAS connector that the resistance is right before turning on. Feed the 3V3 test in at the outside
-tap, not at the header.
-- 1 MΩ from BIAS to ground: smooth ramp up and down.
-- 2.7 kΩ, 1 W, from BIAS to ground at 26.5 V: about 10 mA, the scale of a shorted SiPM. Record voltage, current and whether the
-  supply is in constant-voltage or constant-current mode: near its 10 mA setting it may be in either.
-- 1.3 mA fed into 3V3 through 10 kΩ from a second supply. First measure R5 with everything off. Then set the second supply for a measured
-  1.3 mA in each state: about 16.3 V with the 3V3 source on, 14.3 V with it off or unplugged. **Source on:** 3V3 stays within 3.135 to
-  3.465 V at the board, meter error included. **Source off, then unplugged:** 3V3 settles at 1.3 mA times the measured R5, about 1.3 V and
-  no more than 1.4 V, with SDA and SCL no more than 0.3 V above it. This tests R5, not the module's ICs.
-- **The STD termination is an open item, and first power waits for it.** It has to survive the simulated short: 34.7 V and 24 W at the
-  peak, 221 µJ, decaying over about 25 µs. Use a part whose maker rates it for that pulse. The 27-9008 on the parts list has no published
-  pulse rating and is for FAST only. A home-made capacitor test does not count until its source, switch, waveform and
-  delivered energy have been checked separately. After any real short, measure the termination again before reuse.
+**3. Until breakdown is measured, stay at or below 29.5 V**, at room temperature. Afterwards the limit is the measured breakdown voltage plus 6 V.
 
-**3. Module, first bias.** Everything off and discharged: plug in the module, connect and terminate STD and FAST, close the box.
-Turn on 3V3 and read it at the outside tap: 3.135 to 3.465 V after allowing for the cable drop from step 1 and the
-meter's error. Look at it on the oscilloscope too, with the I²C bus running: dips and spikes count against the same limits. **Do not start the ramp unless** the SHT40 reads
-between 15 and 30 °C and the ADS1115 returns fresh readings near zero. Ramp the bias from 0 V to **26.5 V** in steps, watching the
-current: expect microamps. **Turn the bias off** if the current passes 100 µA, a reading fails, is more than 2 s old or sits at full scale, 3V3
-leaves its limits, the temperature leaves its window, or the supply leaves constant-voltage mode. Someone watching a screen is not a
-protection circuit, so stay with it. 26.5 V is 1.8 to 2.3 V over the 24.2 to 24.7 V breakdown range at onsemi's reference temperature; breakdown falls by
-21.5 mV for each °C colder.
-
-**4. Until breakdown is measured, stay at or below 29.5 V and between 15 and 30 °C**, counting the supply's error and overshoot. At 15 °C the
-lowest listed breakdown is about 24.07 V, extrapolated with onsemi's typical coefficient (not a guaranteed one), so 29.5 V is about 5.4 V
-over it. Afterwards the limit is the measured
-breakdown voltage at that temperature plus 6 V, less those errors.
+Always: 3V3 on before the bias and off after it, and bias off before connecting or disconnecting anything. R1 and R2 stay unfitted. If the SiPM
+ever shorts, check the STD terminator with a meter before using it again: the discharge may have damaged it.
 
 Do not connect STD to an RF amplifier, nor one to FAST without a suitable limiter: see the
 [protection notes](../../docs/module-interface.md#6-protection-notes).
