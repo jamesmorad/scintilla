@@ -34,7 +34,6 @@ Quantity,Manufacturer Part Number,Manufacturer,Description,Customer Reference
 2,27-9008,Cinch Connectivity Solutions AIM-Cambridge,"BNC PLUG TERMINATOR 50 OHM (STD, FAST, on the tees)",not on a board
 1,BU-00260,Mueller Electric Co,ADAPT BNC JACK TO DOUBLE BANANA PLUG (bias supply),not on a board
 1,TS391SNL10,Chip Quik Inc.,SOLDER PASTE SAC305 T4 NO-CLEAN 10CC (module reflow),not on a board
-1,4900,Adafruit Industries LLC,QT PY RP2040 (I2C host and 3.3 V source for the module),not on a board
 1,855-004-103R004,NorComp Inc.,CONN M8 4POS MALE PANEL REAR MOUNT SOLDER CUP (dark box I2C feedthrough),not on a board
 1,8-04AFFM-SL7A01,Amphenol LTW,"CBL M8 4POS FEMALE TO WIRE 1M (dark box I2C, outside run)",not on a board
 2,5384,Adafruit Industries LLC,STEMMA QT/QWIIC CABLE 300MM (cut in half: Qwiic pigtails for the M8 feedthrough),not on a board

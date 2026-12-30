@@ -22,8 +22,8 @@ mirrored.
 ## 2. Components
 
 [`digikey_order.csv`](digikey_order.csv) uploads directly to a DigiKey list. It covers two modules, three breakouts, three LED boards, spares,
-the box, its connectors and cables, solder paste, the bench-side BNC tees, terminators and bias adapter, and the
-I²C host. Run
+the box, its connectors and cables, solder paste, and the bench-side BNC tees, terminators and bias
+adapter. Run
 `make order-check` first for live stock and prices.
 
 ## 3. From other suppliers
@@ -52,7 +52,7 @@ I²C host. Run
 | Soldering iron, multimeter, magnification | Assembly | |
 | BNC cables, 50 Ω, male to male | Bias, STD, FAST, LED and generator sync | Five |
 | 3.3 V supply | **Required whenever bias is applied** | The bench supply's third channel, or the I²C host |
-| 3.3 V I²C host with a Qwiic connector | Current monitor, temperature, EEPROM | Any 3.3 V microcontroller board. The current monitor is used from the first bias on |
+| 3.3 V I²C host with a Qwiic connector | Current monitor, temperature, EEPROM | An ESP32 board; any 3.3 V microcontroller board works. The current monitor is used from the first bias on |
 | 10× oscilloscope probe | [Checks before first power](../hardware/breakout/README.md#bench-procedure) | |
 
 **Not yet:** an amplifier for single photons. Whether one is needed depends on the measured noise. It would go in line

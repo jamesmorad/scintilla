@@ -78,7 +78,6 @@ EXTRAS = [
     ("Cinch Connectivity Solutions AIM-Cambridge", "27-9008", "BNC PLUG TERMINATOR 50 OHM (STD, FAST, on the tees)", 2),
     ("Mueller Electric Co", "BU-00260", "ADAPT BNC JACK TO DOUBLE BANANA PLUG (bias supply)", 1),
     ("Chip Quik Inc.", "TS391SNL10", "SOLDER PASTE SAC305 T4 NO-CLEAN 10CC (module reflow)", 1),
-    ("Adafruit Industries LLC", "4900", "QT PY RP2040 (I2C host and 3.3 V source for the module)", 1),
     # dark box I2C feedthrough (docs/parts.md): M8 A-coded 4-pin, rear panel mount, walls up to ~3.5 mm
     ("NorComp Inc.", "855-004-103R004", "CONN M8 4POS MALE PANEL REAR MOUNT SOLDER CUP (dark box I2C feedthrough)", 1),
     ("Amphenol LTW", "8-04AFFM-SL7A01", "CBL M8 4POS FEMALE TO WIRE 1M (dark box I2C, outside run)", 1),
